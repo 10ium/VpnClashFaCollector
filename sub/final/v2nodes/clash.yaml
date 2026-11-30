@@ -466,8 +466,10 @@ rule-providers:
     path: ./ruleset/mihSpotify.yaml
 proxies:
   - {name: 🇩🇪 cloud-de01.dynv6.net:443, server: cloud-de01.dynv6.net, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd, servername: tradingview.com, host: tradingview.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38, short-id: 8f3c6e2a1b5d4f09}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 13.141.36.63:443, server: 13.141.36.63, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4201786b-d99b-4147-a5f0-20d47acddb81, servername: 4935e4t.de25.h1clayd.click, host: 4935e4t.de25.h1clayd.click, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: MzgB17ZFbKqs8pbC3EscTzHid_ENc-k_Cp6nXl-2knw, short-id: 6976d670818644cc}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 85.208.86.68:443, server: 85.208.86.68, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5c9c01b2-91dd-44d9-90de-318e9c94308d, servername: river-3-317.rtbcdn.ru, alpn: [h2], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: api.v1.StreamService}, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 201.34.129.176:443, server: 201.34.129.176, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e5a80650-1c87-42c8-b10b-688475d05b84, servername: v3.tiraru.globalinetforallalwaysandneverbanyoubelieveme.com, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: v3-tiraru-globalinetforallalwaysandneverbanyoubelieveme-com}, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 160.5.217.204:80, server: 160.5.217.204, port: 80, type: vless, tls: true, packet-encoding: xudp, uuid: ecf6424f-b280-46c9-8522-08c814b3fb69, network: ws, ws-opts: {path: /}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
@@ -486,8 +488,10 @@ proxy-groups:
     type: select
     proxies:
       - 🇩🇪 cloud-de01.dynv6.net:443
+      - 13.141.36.63:443
       - 85.208.86.68:443
       - 94.183.234.245:443
+      - 201.34.129.176:443
       - 160.5.217.204:80
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
@@ -496,8 +500,10 @@ proxy-groups:
     tolerance: 50
     proxies:
       - 🇩🇪 cloud-de01.dynv6.net:443
+      - 13.141.36.63:443
       - 85.208.86.68:443
       - 94.183.234.245:443
+      - 201.34.129.176:443
       - 160.5.217.204:80
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
@@ -506,8 +512,10 @@ proxy-groups:
     tolerance: 50
     proxies:
       - 🇩🇪 cloud-de01.dynv6.net:443
+      - 13.141.36.63:443
       - 85.208.86.68:443
       - 94.183.234.245:443
+      - 201.34.129.176:443
       - 160.5.217.204:80
   - name: اتصال پایدار 🔗
     type: url-test
@@ -525,8 +533,10 @@ proxy-groups:
     interval: 600
     proxies:
       - 🇩🇪 cloud-de01.dynv6.net:443
+      - 13.141.36.63:443
       - 85.208.86.68:443
       - 94.183.234.245:443
+      - 201.34.129.176:443
       - 160.5.217.204:80
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
@@ -535,8 +545,10 @@ proxy-groups:
     interval: 600
     proxies:
       - 🇩🇪 cloud-de01.dynv6.net:443
+      - 13.141.36.63:443
       - 85.208.86.68:443
       - 94.183.234.245:443
+      - 201.34.129.176:443
       - 160.5.217.204:80
   - name: توزیع بار (موقت) ⏳
     type: load-balance
@@ -545,8 +557,10 @@ proxy-groups:
     interval: 600
     proxies:
       - 🇩🇪 cloud-de01.dynv6.net:443
+      - 13.141.36.63:443
       - 85.208.86.68:443
       - 94.183.234.245:443
+      - 201.34.129.176:443
       - 160.5.217.204:80
   - name: دانلود منیجر 📥
     type: select
