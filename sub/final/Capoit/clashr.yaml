@@ -5,9 +5,8 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: "@Capoit`", server: ipfast.kingmna.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 0b7f8d97-44ed-403b-a8f6-39f49a6160ed, servername: cdn.akamai.steamstatic.com, network: ws, ws-opts: {path: /, headers: {Host: cdn.akamai.steamstatic.com}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 2", server: ipfast.kingmna.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 0b7f8d97-44ed-403b-a8f6-39f49a6160ed, servername: cdn.akamai.steamstatic.com, network: ws, ws-opts: {path: /, headers: {Host: cdn.akamai.steamstatic.com}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 3", server: ipfast.kingmna.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 0b7f8d97-44ed-403b-a8f6-39f49a6160ed, servername: cdn.akamai.steamstatic.com, network: ws, ws-opts: {path: /, headers: {Host: cdn.akamai.steamstatic.com}}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit`", server: 193.41.86.1, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: a184841a-15ac-49c1-a8b2-43a3867cd202, servername: 193.41.86.1, alpn: [http%2F1.1], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: /}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 2", server: 196.240.125.14, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5, servername: api-v1-6b09ce88.vmagnum.win, host: api-v1-6b09ce88.vmagnum.win, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
@@ -16,7 +15,6 @@ proxy-groups:
       - DIRECT
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
@@ -25,7 +23,6 @@ proxy-groups:
     proxies:
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
   - name: 🌍 国外媒体
     type: select
     proxies:
@@ -34,7 +31,6 @@ proxy-groups:
       - 🎯 全球直连
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
   - name: 📲 电报信息
     type: select
     proxies:
@@ -42,7 +38,6 @@ proxy-groups:
       - 🎯 全球直连
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
@@ -50,7 +45,6 @@ proxy-groups:
       - 🚀 节点选择
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
   - name: 🍎 苹果服务
     type: select
     proxies:
@@ -58,7 +52,6 @@ proxy-groups:
       - 🎯 全球直连
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -88,7 +81,6 @@ proxy-groups:
       - ♻️ 自动选择
       - "@Capoit`"
       - "@Capoit` 2"
-      - "@Capoit` 3"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
