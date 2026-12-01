@@ -465,10 +465,11 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
+  - {name: msl-fl-100.marshonet.store:8228, server: msl-fl-100.marshonet.store, port: 8228, type: trojan, password: gMUkHwfqLVQNr_Wb0GLnz8Vj-YAmHhAB, sni: msl-fl-100.marshonet.store, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: free.fugui.lol:54075, server: free.fugui.lol, port: 54075, type: vless, tls: true, packet-encoding: xudp, uuid: 1a5f9e1c-8dd1-48e1-8df0-a652d4b590c9, servername: swdist.apple.com, host: swdist.apple.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ, short-id: fa514b83}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 45.80.69.225:443, server: 45.80.69.225, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 3710fcb0-c186-48dc-a75f-08b39a50579a, servername: v3.bebepf.globalinetforallalwaysandneverbanyoubelieveme.com, alpn: [h2], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: v3-bebepf-globalinetforallalwaysandneverbanyoubelieveme-com}, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 13.141.36.63:443, server: 13.141.36.63, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4201786b-d99b-4147-a5f0-20d47acddb81, servername: 4935e4t.de25.h1clayd.click, host: 4935e4t.de25.h1clayd.click, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: MzgB17ZFbKqs8pbC3EscTzHid_ENc-k_Cp6nXl-2knw, short-id: 6976d670818644cc}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 77.90.25.145:8450, server: 77.90.25.145, port: 8450, type: vless, tls: true, packet-encoding: xudp, uuid: bc674dd1-a012-4e15-b0aa-08dc09999837, servername: arma2ra.ru, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: Arma2ra}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 217.60.57.76:8443, server: 217.60.57.76, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173, servername: glyphs.larchstatic.com, host: glyphs.larchstatic.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM, short-id: c41e35299956dfb4}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -485,30 +486,33 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
+      - msl-fl-100.marshonet.store:8228
+      - free.fugui.lol:54075
       - 45.80.69.225:443
       - 13.141.36.63:443
       - 77.90.25.145:8450
-      - 217.60.57.76:8443
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
+      - msl-fl-100.marshonet.store:8228
+      - free.fugui.lol:54075
       - 45.80.69.225:443
       - 13.141.36.63:443
       - 77.90.25.145:8450
-      - 217.60.57.76:8443
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
+      - msl-fl-100.marshonet.store:8228
+      - free.fugui.lol:54075
       - 45.80.69.225:443
       - 13.141.36.63:443
       - 77.90.25.145:8450
-      - 217.60.57.76:8443
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -524,30 +528,33 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - msl-fl-100.marshonet.store:8228
+      - free.fugui.lol:54075
       - 45.80.69.225:443
       - 13.141.36.63:443
       - 77.90.25.145:8450
-      - 217.60.57.76:8443
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - msl-fl-100.marshonet.store:8228
+      - free.fugui.lol:54075
       - 45.80.69.225:443
       - 13.141.36.63:443
       - 77.90.25.145:8450
-      - 217.60.57.76:8443
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - msl-fl-100.marshonet.store:8228
+      - free.fugui.lol:54075
       - 45.80.69.225:443
       - 13.141.36.63:443
       - 77.90.25.145:8450
-      - 217.60.57.76:8443
   - name: دانلود منیجر 📥
     type: select
     proxies:
