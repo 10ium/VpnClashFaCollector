@@ -5,109 +5,109 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: "@i10VPN²", server: 67.220.73.247, port: 443, type: ss, cipher: chacha20-ietf-poly1305, password: DGjtV63aPW3E, udp: true, tfo: false}
-  - {name: "@i10VPN¹⁰", server: 49.51.39.148, port: 443, type: ss, cipher: chacha20-ietf-poly1305, password: LCvps-199-168-136-193-bak8443, udp: true, tfo: false}
-  - {name: "@i10VPN¹", server: 149.40.57.133, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@i10VPN⁴", server: 149.40.57.135, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@i10VPN⁵", server: 172.111.38.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@i10VPN⁶", server: 15.204.233.41, port: 8882, type: ss, cipher: aes-256-gcm, password: kDWvXYZoTBcGkC4, udp: true, tfo: false}
-  - {name: "@i10VPN⁷", server: 135.148.42.13, port: 8388, type: ss, cipher: aes-256-gcm, password: itzvpn@321, udp: true, tfo: false}
-  - {name: "@i10VPN³", server: 200.102.179.179, port: 8388, type: ss, cipher: aes-256-gcm, password: itzvpn@321, udp: true, tfo: false}
-  - {name: "@i10VPN⁸", server: 40.160.86.43, port: 8388, type: ss, cipher: aes-256-gcm, password: itzvpn@321, udp: true, tfo: false}
-  - {name: "@i10VPN⁹", server: 38.59.243.225, port: 4076, type: vless, tls: true, packet-encoding: xudp, uuid: b73a8f0b-0aad-4272-bd40-bc5d0e918d38, servername: aws.amazon.com, host: aws.amazon.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN⁴", server: 149.40.57.133, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: "@i10VPN¹", server: 184.107.106.78, port: 8388, type: ss, cipher: aes-256-gcm, password: itzvpn@321, udp: true, tfo: false}
+  - {name: "@i10VPN³", server: 192.99.151.230, port: 8388, type: ss, cipher: aes-256-gcm, password: itzvpn@321, udp: true, tfo: false}
+  - {name: "@i10VPN⁸", server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 39277e58-2e69-4a43-bb67-c2afbaa150af, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN⁵", server: 23.191.200.207, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 59cc589f-e6e4-4ca2-b850-88334791eb84, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN⁹", server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5d9df866-5b64-4871-bc4a-35c84ed0ef40, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN⁷", server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 6252f489-646d-4456-826f-e7e0b8af6cdc, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN⁶", server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 80dc1f77-13ae-451c-8267-8187b9961344, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN¹⁰", server: 23.191.200.207, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e40412be-f43c-4a49-858b-abed04ad8826, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@i10VPN²", server: 67.220.95.3, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -135,16 +135,16 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - "@i10VPN²"
-      - "@i10VPN¹⁰"
-      - "@i10VPN¹"
       - "@i10VPN⁴"
-      - "@i10VPN⁵"
-      - "@i10VPN⁶"
-      - "@i10VPN⁷"
+      - "@i10VPN¹"
       - "@i10VPN³"
       - "@i10VPN⁸"
+      - "@i10VPN⁵"
       - "@i10VPN⁹"
+      - "@i10VPN⁷"
+      - "@i10VPN⁶"
+      - "@i10VPN¹⁰"
+      - "@i10VPN²"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
