@@ -465,9 +465,10 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
+  - {name: a.xstupid.com:443, server: a.xstupid.com, port: 443, type: ss, cipher: aes-128-gcm, password: nz5ZH0UdJ3ETvoF48hSwtxbp, udp: true, tfo: false}
   - {name: 196.196.149.18:443, server: 196.196.149.18, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4201786b-d99b-4147-a5f0-20d47acddb81, servername: 4935e4t.de25.h1clayd.click, host: 4935e4t.de25.h1clayd.click, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: MzgB17ZFbKqs8pbC3EscTzHid_ENc-k_Cp6nXl-2knw, short-id: 6976d670818644cc}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 46.247.109.135:443, server: 46.247.109.135, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5, servername: graff.cosmograff.com, host: graff.cosmograff.com, path: /, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 89.40.0.183:443, server: 89.40.0.183, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64, servername: bdc5a0t.lt3.h1clayd.click, host: bdc5a0t.lt3.h1clayd.click, path: /, reality-opts: {public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo, short-id: 0b7a02ad3ef5b4e3}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 179.254.166.7:443, server: 179.254.166.7, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb, servername: slotsecondary.cleanfoodshop.org, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: "%2Fgrpc.reflection.v1alpha.ServerReflection%2FServerReflectionInfo%2F"}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -484,27 +485,30 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
+      - a.xstupid.com:443
       - 196.196.149.18:443
-      - 94.183.234.245:443
-      - 46.247.109.135:443
+      - 89.40.0.183:443
+      - 179.254.166.7:443
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
+      - a.xstupid.com:443
       - 196.196.149.18:443
-      - 94.183.234.245:443
-      - 46.247.109.135:443
+      - 89.40.0.183:443
+      - 179.254.166.7:443
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
+      - a.xstupid.com:443
       - 196.196.149.18:443
-      - 94.183.234.245:443
-      - 46.247.109.135:443
+      - 89.40.0.183:443
+      - 179.254.166.7:443
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -520,27 +524,30 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - a.xstupid.com:443
       - 196.196.149.18:443
-      - 94.183.234.245:443
-      - 46.247.109.135:443
+      - 89.40.0.183:443
+      - 179.254.166.7:443
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - a.xstupid.com:443
       - 196.196.149.18:443
-      - 94.183.234.245:443
-      - 46.247.109.135:443
+      - 89.40.0.183:443
+      - 179.254.166.7:443
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - a.xstupid.com:443
       - 196.196.149.18:443
-      - 94.183.234.245:443
-      - 46.247.109.135:443
+      - 89.40.0.183:443
+      - 179.254.166.7:443
   - name: دانلود منیجر 📥
     type: select
     proxies:

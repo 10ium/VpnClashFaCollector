@@ -465,10 +465,8 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 🇨🇦 Canada-VLESS, server: canada.vpnserverhub.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4072123d-d4d8-4f0e-9957-ccf69e6570e7, servername: yahoo.com, host: yahoo.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 🇵🇱 Poland-VLESS, server: poland.vpnserverhub.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4072123d-d4d8-4f0e-9957-ccf69e6570e7, servername: yahoo.com, host: yahoo.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 🇵🇱 Poland-VLESS 2, server: poland.vpnserverhub.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 9d8e7183-d901-4e98-998e-34305106dfa8, servername: yahoo.com, host: yahoo.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 🇳🇱 Netherlands-CDN-dd, server: dd.servhdid.ipv64.de, port: 8080, type: vless, tls: true, packet-encoding: xudp, uuid: e7e6dc88-fdb2-481f-b645-9e26c42d1b54, network: ws, ws-opts: {path: /vpn-secure-cdn, headers: {Host: cdn-nl.vpnserverhub.com}}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇨🇦 Canada-VLESS, server: canada.vpnserverhub.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e1967dac-db43-44bb-9ac9-fe5ee274cf1c, servername: yahoo.com, host: yahoo.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇵🇱 Poland-VLESS, server: poland.vpnserverhub.com, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e1967dac-db43-44bb-9ac9-fe5ee274cf1c, servername: yahoo.com, host: yahoo.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -487,8 +485,6 @@ proxy-groups:
     proxies:
       - 🇨🇦 Canada-VLESS
       - 🇵🇱 Poland-VLESS
-      - 🇵🇱 Poland-VLESS 2
-      - 🇳🇱 Netherlands-CDN-dd
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
@@ -497,8 +493,6 @@ proxy-groups:
     proxies:
       - 🇨🇦 Canada-VLESS
       - 🇵🇱 Poland-VLESS
-      - 🇵🇱 Poland-VLESS 2
-      - 🇳🇱 Netherlands-CDN-dd
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
@@ -507,8 +501,6 @@ proxy-groups:
     proxies:
       - 🇨🇦 Canada-VLESS
       - 🇵🇱 Poland-VLESS
-      - 🇵🇱 Poland-VLESS 2
-      - 🇳🇱 Netherlands-CDN-dd
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -526,8 +518,6 @@ proxy-groups:
     proxies:
       - 🇨🇦 Canada-VLESS
       - 🇵🇱 Poland-VLESS
-      - 🇵🇱 Poland-VLESS 2
-      - 🇳🇱 Netherlands-CDN-dd
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
@@ -536,8 +526,6 @@ proxy-groups:
     proxies:
       - 🇨🇦 Canada-VLESS
       - 🇵🇱 Poland-VLESS
-      - 🇵🇱 Poland-VLESS 2
-      - 🇳🇱 Netherlands-CDN-dd
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
@@ -546,8 +534,6 @@ proxy-groups:
     proxies:
       - 🇨🇦 Canada-VLESS
       - 🇵🇱 Poland-VLESS
-      - 🇵🇱 Poland-VLESS 2
-      - 🇳🇱 Netherlands-CDN-dd
   - name: دانلود منیجر 📥
     type: select
     proxies:
