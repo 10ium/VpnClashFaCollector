@@ -466,9 +466,8 @@ rule-providers:
     path: ./ruleset/mihSpotify.yaml
 proxies:
   - {name: "@Capoit`", server: 89.105.208.118, port: 2083, type: vless, tls: true, packet-encoding: xudp, uuid: 1a6063be-dacc-484b-aa0f-42e91e3df5bd, servername: onecloudstream.com, alpn: [http%2F1.1], network: ws, ws-opts: {path: /vless-ws, headers: {Host: onecloudstream.com}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 2", server: 138.124.37.18, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5, servername: de-modx.nodexphere.net, host: de-modx.nodexphere.net, path: /, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 3", server: 77.239.124.122, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: f2af602e-d3e5-4dfe-9821-f779cb704130, servername: www.samsung.com, host: www.samsung.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: ziF0djglBZ6RzGPBHgbujVSpR8KHm2KtDW04cU9qwlU, short-id: 2068ff83d754dc49}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 4", server: 196.240.125.227, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: fedcf544-dc4f-4160-affc-d6aa35fc7e58, servername: api-v1-6b10251e.vmagnum.win, alpn: [h2], host: api-v1-6b10251e.vmagnum.win, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 2", server: irus.mobileemdad.top, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: d4620566-8c68-477c-a97a-887fdf2502e1, servername: play.google.com, host: play.google.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: dMBDL7ry94pavIxYmzimeyaCqor6fUNb0v3dzHif9xY, short-id: e64e9f5eefbffc15}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 3", server: 196.240.125.227, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: fedcf544-dc4f-4160-affc-d6aa35fc7e58, servername: api-v1-6b10251e.vmagnum.win, alpn: [h2], host: api-v1-6b10251e.vmagnum.win, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -488,7 +487,6 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
-      - "@Capoit` 4"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
@@ -498,7 +496,6 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
-      - "@Capoit` 4"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
@@ -508,7 +505,6 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
-      - "@Capoit` 4"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -527,7 +523,6 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
-      - "@Capoit` 4"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
@@ -537,7 +532,6 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
-      - "@Capoit` 4"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
@@ -547,7 +541,6 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
-      - "@Capoit` 4"
   - name: دانلود منیجر 📥
     type: select
     proxies:
