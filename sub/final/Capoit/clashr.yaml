@@ -5,8 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: "@Capoit`", server: 138.124.37.18, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5, servername: de-modx.nodexphere.net, host: de-modx.nodexphere.net, path: /, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 2", server: 77.239.124.122, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: f2af602e-d3e5-4dfe-9821-f779cb704130, servername: www.samsung.com, host: www.samsung.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: ziF0djglBZ6RzGPBHgbujVSpR8KHm2KtDW04cU9qwlU, short-id: 2068ff83d754dc49}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit`", server: 89.105.208.118, port: 2083, type: vless, tls: true, packet-encoding: xudp, uuid: 1a6063be-dacc-484b-aa0f-42e91e3df5bd, servername: onecloudstream.com, alpn: [http%2F1.1], network: ws, ws-opts: {path: /vless-ws, headers: {Host: onecloudstream.com}}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 2", server: 138.124.37.18, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5, servername: de-modx.nodexphere.net, host: de-modx.nodexphere.net, path: /, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 3", server: 77.239.124.122, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: f2af602e-d3e5-4dfe-9821-f779cb704130, servername: www.samsung.com, host: www.samsung.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: ziF0djglBZ6RzGPBHgbujVSpR8KHm2KtDW04cU9qwlU, short-id: 2068ff83d754dc49}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 4", server: 196.240.125.227, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: fedcf544-dc4f-4160-affc-d6aa35fc7e58, servername: api-v1-6b10251e.vmagnum.win, alpn: [h2], host: api-v1-6b10251e.vmagnum.win, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
@@ -15,6 +17,8 @@ proxy-groups:
       - DIRECT
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
@@ -23,6 +27,8 @@ proxy-groups:
     proxies:
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: 🌍 国外媒体
     type: select
     proxies:
@@ -31,6 +37,8 @@ proxy-groups:
       - 🎯 全球直连
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: 📲 电报信息
     type: select
     proxies:
@@ -38,6 +46,8 @@ proxy-groups:
       - 🎯 全球直连
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
@@ -45,6 +55,8 @@ proxy-groups:
       - 🚀 节点选择
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: 🍎 苹果服务
     type: select
     proxies:
@@ -52,6 +64,8 @@ proxy-groups:
       - 🎯 全球直连
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -81,6 +95,8 @@ proxy-groups:
       - ♻️ 自动选择
       - "@Capoit`"
       - "@Capoit` 2"
+      - "@Capoit` 3"
+      - "@Capoit` 4"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
