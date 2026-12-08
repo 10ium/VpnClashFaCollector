@@ -465,12 +465,11 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: "@vpnbaz ⭐", server: 185.164.175.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@vpnbaz 🛸", server: 31.56.18.99, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 0ef68b29-266e-4e0a-b935-eaa02975a439, servername: play.cloudconsole.ru, host: play.cloudconsole.ru, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: RtoBkG8dr6pam2Z7bskxQxSlw17C1pDfzYeafDo2nG8, short-id: d16188300cd57a53}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz ☂️", server: de1.0a0.uk, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4b1f802a-1004-4ab1-8f8a-a44c0cb70f87, servername: www.apple.com, host: www.apple.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM, short-id: d7f53772804d2cd0}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz 🍋‍🟩", server: de1.0a0.uk, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4b1f802a-1004-4ab1-8f8a-a44c0cb70f87, servername: www.apple.com, host: www.apple.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: rrpk5WSvxhvJQeXsGHN74r9umdeyrp76BkkPDjAgBDM, short-id: d7f53772804d2cd0}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz 🌊", server: 45.86.61.133, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e2f3ddd0-10f1-421f-b684-4c943986da65, servername: deepl.com, host: deepl.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: GwjzHvbNB5Wn6Jj7E3WSc5pc32bjeJCvv9yf0ibDnRs, short-id: 15affa0af66dfc79}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz 🍭", server: 154.47.19.225, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz ⭐", server: 79.127.184.75, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: "@vpnbaz 🍋‍🟩", server: 91.107.185.86, port: 16893, type: vless, tls: true, packet-encoding: xudp, uuid: 80256d6f-7cd3-4a3a-8df6-2981e52551dc, servername: play.google.com, host: play.google.com, path: /, reality-opts: {public-key: dpmXAfLC6-Sf6cPjkQKGx_NliRQRFZ_oUiiPA5ALW0I, short-id: 849711f2b99d1176}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz 🛸", server: 45.145.56.45, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: c23c9520-ae93-4380-8328-921fd7bedc5f, servername: 45.145.56.78, alpn: [http%2F1.1], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: /}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz 🌊", server: durov.sky-vault.top, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c, servername: durov.sky-vault.top, host: durov.sky-vault.top, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI, short-id: 3cbc3d737fb9c4af}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz 🍭", server: www.windowssearchtools.com, port: 443, type: vmess, uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: www.windowssearchtools.com, network: ws, ws-opts: {path: /truth, headers: {Host: www.windowssearchtools.com}}, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -488,9 +487,8 @@ proxy-groups:
     type: select
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz 🛸"
-      - "@vpnbaz ☂️"
       - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🛸"
       - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: خودکار (بهترین پینگ) 🤖
@@ -500,9 +498,8 @@ proxy-groups:
     tolerance: 50
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz 🛸"
-      - "@vpnbaz ☂️"
       - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🛸"
       - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: پشتیبان (در صورت قطعی) 🧯
@@ -512,9 +509,8 @@ proxy-groups:
     tolerance: 50
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz 🛸"
-      - "@vpnbaz ☂️"
       - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🛸"
       - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: اتصال پایدار 🔗
@@ -533,9 +529,8 @@ proxy-groups:
     interval: 600
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz 🛸"
-      - "@vpnbaz ☂️"
       - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🛸"
       - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: توزیع بار (گردشی) 🔁
@@ -545,9 +540,8 @@ proxy-groups:
     interval: 600
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz 🛸"
-      - "@vpnbaz ☂️"
       - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🛸"
       - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: توزیع بار (موقت) ⏳
@@ -557,9 +551,8 @@ proxy-groups:
     interval: 600
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz 🛸"
-      - "@vpnbaz ☂️"
       - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🛸"
       - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: دانلود منیجر 📥
