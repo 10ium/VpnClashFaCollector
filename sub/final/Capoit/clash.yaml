@@ -465,7 +465,8 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: "@Capoit`", server: 51.21.127.61, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 59dcf86b-3174-4ea4-83a3-307b618554d2, path: /, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoi`", server: mail.stargazing.wiki, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 106a7dd1-8701-4016-82fb-eb75226390ff, servername: mail.stargazing.wiki, host: mail.stargazing.wiki, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit`", server: bn.krypton.info.tr, port: 1500, type: vless, tls: true, packet-encoding: xudp, uuid: 5d6d933d-948e-40dc-896b-a56f63a6ec9d, servername: arxiv.org, alpn: [h3%2Ch2%2Chttp%2F1.1], host: arxiv.org, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: AmZpQrL6anpwch9Gr84yoLo4-87Ubpt9lH0lfUBZgD0, short-id: 392c2513a04dfb37}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -482,6 +483,7 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
+      - "@Capoi`"
       - "@Capoit`"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
@@ -489,6 +491,7 @@ proxy-groups:
     interval: 600
     tolerance: 50
     proxies:
+      - "@Capoi`"
       - "@Capoit`"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
@@ -496,6 +499,7 @@ proxy-groups:
     interval: 600
     tolerance: 50
     proxies:
+      - "@Capoi`"
       - "@Capoit`"
   - name: اتصال پایدار 🔗
     type: url-test
@@ -512,6 +516,7 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - "@Capoi`"
       - "@Capoit`"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
@@ -519,6 +524,7 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - "@Capoi`"
       - "@Capoit`"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
@@ -526,6 +532,7 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - "@Capoi`"
       - "@Capoit`"
   - name: دانلود منیجر 📥
     type: select
