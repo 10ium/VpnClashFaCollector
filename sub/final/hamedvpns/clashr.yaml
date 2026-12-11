@@ -5,46 +5,46 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: hamedp71::🇩🇪, server: 47.254.170.95, port: 443, type: ss, cipher: 2022-blake3-chacha20-poly1305, password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=, udp: true, tfo: false}
+  - {name: hamedvpns, server: 188.132.174.106, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 45e66283-51ea-4184-8104-bef27b73b989, servername: 6eceedt.tr2.safetunn.shop, host: 6eceedt.tr2.safetunn.shop, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY, short-id: 35743ad235e9b7aa}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - hamedp71::🇩🇪
+      - hamedvpns
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - hamedp71::🇩🇪
+      - hamedvpns
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - hamedp71::🇩🇪
+      - hamedvpns
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - hamedp71::🇩🇪
+      - hamedvpns
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - hamedp71::🇩🇪
+      - hamedvpns
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - hamedp71::🇩🇪
+      - hamedvpns
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -72,7 +72,7 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - hamedp71::🇩🇪
+      - hamedvpns
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连

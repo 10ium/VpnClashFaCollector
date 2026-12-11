@@ -465,8 +465,10 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: ger10.starmy.store:443, server: ger10.starmy.store, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11, servername: ger10.starmy.store, host: ger10.starmy.store, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw, short-id: 7a0120ca0e48b68d}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 🇯🇵 ru1.japancase.site:443, server: ru1.japancase.site, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: db80088c-32a1-4cb8-a907-0f3cb7844152, servername: ru1.japancase.site, host: ru1.japancase.site, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: SiwxBWpYrdcS70DDnr0yBrTgpJY-MiqKiOs3_yjK1Cc, short-id: 5b555442d5975d6b}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 8.216.8.135:5555, server: 8.216.8.135, port: 5555, type: ss, cipher: aes-256-gcm, password: !<str> 123456, udp: true, tfo: false}
+  - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 77.83.198.35:443, server: 77.83.198.35, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 69c4d58e-b232-4668-97d7-b43d96b739fb, servername: 6a64d6t.pl5.hopnode.icu, host: 6a64d6t.pl5.hopnode.icu, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA, short-id: ade1cf236f098397}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 212.2.36.103:443, server: 212.2.36.103, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 6b15d456-3843-411d-9812-da7a57df4e0a, servername: e9cc2et.se-p1.hopnode.icu, host: e9cc2et.se-p1.hopnode.icu, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8, short-id: a712c20c9ae9fc24}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -483,24 +485,30 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - ger10.starmy.store:443
-      - 🇯🇵 ru1.japancase.site:443
+      - 8.216.8.135:5555
+      - 94.183.234.245:443
+      - 77.83.198.35:443
+      - 212.2.36.103:443
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - ger10.starmy.store:443
-      - 🇯🇵 ru1.japancase.site:443
+      - 8.216.8.135:5555
+      - 94.183.234.245:443
+      - 77.83.198.35:443
+      - 212.2.36.103:443
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - ger10.starmy.store:443
-      - 🇯🇵 ru1.japancase.site:443
+      - 8.216.8.135:5555
+      - 94.183.234.245:443
+      - 77.83.198.35:443
+      - 212.2.36.103:443
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -516,24 +524,30 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - ger10.starmy.store:443
-      - 🇯🇵 ru1.japancase.site:443
+      - 8.216.8.135:5555
+      - 94.183.234.245:443
+      - 77.83.198.35:443
+      - 212.2.36.103:443
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - ger10.starmy.store:443
-      - 🇯🇵 ru1.japancase.site:443
+      - 8.216.8.135:5555
+      - 94.183.234.245:443
+      - 77.83.198.35:443
+      - 212.2.36.103:443
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - ger10.starmy.store:443
-      - 🇯🇵 ru1.japancase.site:443
+      - 8.216.8.135:5555
+      - 94.183.234.245:443
+      - 77.83.198.35:443
+      - 212.2.36.103:443
   - name: دانلود منیجر 📥
     type: select
     proxies:

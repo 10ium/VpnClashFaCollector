@@ -5,53 +5,53 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: "@Capoi`", server: mail.stargazing.wiki, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 106a7dd1-8701-4016-82fb-eb75226390ff, servername: mail.stargazing.wiki, host: mail.stargazing.wiki, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit`", server: bn.krypton.info.tr, port: 1500, type: vless, tls: true, packet-encoding: xudp, uuid: 5d6d933d-948e-40dc-896b-a56f63a6ec9d, servername: arxiv.org, alpn: [h3%2Ch2%2Chttp%2F1.1], host: arxiv.org, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: AmZpQrL6anpwch9Gr84yoLo4-87Ubpt9lH0lfUBZgD0, short-id: 392c2513a04dfb37}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit`", server: beta.altheora.ir, port: 33568, type: vless, tls: true, packet-encoding: xudp, uuid: 858cb260-c4ba-4c61-b855-72db4a6e590e, servername: aparat.com, host: aparat.com, path: /, reality-opts: {public-key: wFi-Pb4HQp1yClv7T0rl50lcywB5WBu9qU8YEUA7ZHI, short-id: 913ba29b511713ad}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 2", server: login.arakphone.ir, port: 13323, type: vless, tls: true, packet-encoding: xudp, uuid: f5e7246e-cadf-41d7-b34e-3729e45daa3e, servername: farsroid.ir, host: farsroid.ir, path: /, reality-opts: {public-key: xYXiowxhfgwNogSMqKj_TsGB8xJ7mMcXqJPkWnxhj2o, short-id: f1702e9ba388719d}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -79,8 +79,8 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - "@Capoi`"
       - "@Capoit`"
+      - "@Capoit` 2"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
