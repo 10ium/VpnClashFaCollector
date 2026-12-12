@@ -465,10 +465,7 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 8.216.8.135:5555, server: 8.216.8.135, port: 5555, type: ss, cipher: aes-256-gcm, password: !<str> 123456, udp: true, tfo: false}
-  - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 77.83.198.35:443, server: 77.83.198.35, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 69c4d58e-b232-4668-97d7-b43d96b739fb, servername: 6a64d6t.pl5.hopnode.icu, host: 6a64d6t.pl5.hopnode.icu, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA, short-id: ade1cf236f098397}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 212.2.36.103:443, server: 212.2.36.103, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 6b15d456-3843-411d-9812-da7a57df4e0a, servername: e9cc2et.se-p1.hopnode.icu, host: e9cc2et.se-p1.hopnode.icu, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8, short-id: a712c20c9ae9fc24}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 187.55.160.179:443, server: 187.55.160.179, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 7335723e-8a3e-450e-a192-8c6164c10b97, servername: alder-fen.cdn.cachefleet.com, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: lqf494l6wg00q71y}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -485,30 +482,21 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - 8.216.8.135:5555
-      - 94.183.234.245:443
-      - 77.83.198.35:443
-      - 212.2.36.103:443
+      - 187.55.160.179:443
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - 8.216.8.135:5555
-      - 94.183.234.245:443
-      - 77.83.198.35:443
-      - 212.2.36.103:443
+      - 187.55.160.179:443
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - 8.216.8.135:5555
-      - 94.183.234.245:443
-      - 77.83.198.35:443
-      - 212.2.36.103:443
+      - 187.55.160.179:443
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -524,30 +512,21 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 8.216.8.135:5555
-      - 94.183.234.245:443
-      - 77.83.198.35:443
-      - 212.2.36.103:443
+      - 187.55.160.179:443
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 8.216.8.135:5555
-      - 94.183.234.245:443
-      - 77.83.198.35:443
-      - 212.2.36.103:443
+      - 187.55.160.179:443
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 8.216.8.135:5555
-      - 94.183.234.245:443
-      - 77.83.198.35:443
-      - 212.2.36.103:443
+      - 187.55.160.179:443
   - name: دانلود منیجر 📥
     type: select
     proxies:
