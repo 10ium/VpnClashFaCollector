@@ -465,7 +465,17 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 187.55.160.179:443, server: 187.55.160.179, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 7335723e-8a3e-450e-a192-8c6164c10b97, servername: alder-fen.cdn.cachefleet.com, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: lqf494l6wg00q71y}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27100, server: f01.fzvip1.com, port: 27100, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27110, server: f01.fzvip1.com, port: 27110, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27150, server: f01.fzvip1.com, port: 27150, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27160, server: f01.fzvip1.com, port: 27160, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27190, server: f01.fzvip1.com, port: 27190, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27240, server: f01.fzvip1.com, port: 27240, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27300, server: f01.fzvip1.com, port: 27300, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27305, server: f01.fzvip1.com, port: 27305, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27312, server: f01.fzvip1.com, port: 27312, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: f01.fzvip1.com:27315, server: f01.fzvip1.com, port: 27315, type: trojan, password: 13ad57a3-0db2-417d-9da3-85c6842c2534, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 179.254.166.3:443, server: 179.254.166.3, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2, servername: graphregion.cleanfoodshop.org, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: "%2Fgrpc.reflection.v1alpha.ServerReflection%2FServerReflectionInfo%2F"}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -482,21 +492,51 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - 187.55.160.179:443
+      - f01.fzvip1.com:27100
+      - f01.fzvip1.com:27110
+      - f01.fzvip1.com:27150
+      - f01.fzvip1.com:27160
+      - f01.fzvip1.com:27190
+      - f01.fzvip1.com:27240
+      - f01.fzvip1.com:27300
+      - f01.fzvip1.com:27305
+      - f01.fzvip1.com:27312
+      - f01.fzvip1.com:27315
+      - 179.254.166.3:443
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - 187.55.160.179:443
+      - f01.fzvip1.com:27100
+      - f01.fzvip1.com:27110
+      - f01.fzvip1.com:27150
+      - f01.fzvip1.com:27160
+      - f01.fzvip1.com:27190
+      - f01.fzvip1.com:27240
+      - f01.fzvip1.com:27300
+      - f01.fzvip1.com:27305
+      - f01.fzvip1.com:27312
+      - f01.fzvip1.com:27315
+      - 179.254.166.3:443
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - 187.55.160.179:443
+      - f01.fzvip1.com:27100
+      - f01.fzvip1.com:27110
+      - f01.fzvip1.com:27150
+      - f01.fzvip1.com:27160
+      - f01.fzvip1.com:27190
+      - f01.fzvip1.com:27240
+      - f01.fzvip1.com:27300
+      - f01.fzvip1.com:27305
+      - f01.fzvip1.com:27312
+      - f01.fzvip1.com:27315
+      - 179.254.166.3:443
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -512,21 +552,51 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 187.55.160.179:443
+      - f01.fzvip1.com:27100
+      - f01.fzvip1.com:27110
+      - f01.fzvip1.com:27150
+      - f01.fzvip1.com:27160
+      - f01.fzvip1.com:27190
+      - f01.fzvip1.com:27240
+      - f01.fzvip1.com:27300
+      - f01.fzvip1.com:27305
+      - f01.fzvip1.com:27312
+      - f01.fzvip1.com:27315
+      - 179.254.166.3:443
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 187.55.160.179:443
+      - f01.fzvip1.com:27100
+      - f01.fzvip1.com:27110
+      - f01.fzvip1.com:27150
+      - f01.fzvip1.com:27160
+      - f01.fzvip1.com:27190
+      - f01.fzvip1.com:27240
+      - f01.fzvip1.com:27300
+      - f01.fzvip1.com:27305
+      - f01.fzvip1.com:27312
+      - f01.fzvip1.com:27315
+      - 179.254.166.3:443
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 187.55.160.179:443
+      - f01.fzvip1.com:27100
+      - f01.fzvip1.com:27110
+      - f01.fzvip1.com:27150
+      - f01.fzvip1.com:27160
+      - f01.fzvip1.com:27190
+      - f01.fzvip1.com:27240
+      - f01.fzvip1.com:27300
+      - f01.fzvip1.com:27305
+      - f01.fzvip1.com:27312
+      - f01.fzvip1.com:27315
+      - 179.254.166.3:443
   - name: دانلود منیجر 📥
     type: select
     proxies:
