@@ -1,76 +1,8 @@
 # آرشیو کانال: @SamnetInternet
-بروزرسانی: 2026-12-13 01:46:25 UTC
+بروزرسانی: 2026-12-14 01:33:50 UTC
 
-### 🕒 2026-12-13 01:10:41 UTC
-***🚀***
- انتشار رسمی HopGuard v1: تانل هوشمند و ضدقطعی (دو‌سرور و تک‌سرور)
-یک ابزار یکپارچه، سبک و فوق‌سریع با زبان Rust برای ساخت تانل پایدار در شبکه‌های دارای فیلترینگ شدید، محدودیت DPI و قطعی‌های ناگهانی — هم برای اتصال دو سرور (داخلی به خارجی) و هم با حالت تک‌سرور 
-***⚡️***
- برنامه HopGuard چه کاری انجام می‌دهد؟
-به جای درگیری با چندین اسکریپت و تانل ناپایدار، HopGuard یک پل رمزنگاری‌شده و خودترمیم بین سرور داخلی (Entry) و سرور خارجی (Exit) می‌سازد و ترافیک TCP و UDP شما را بدون افت سرعت عبور می‌دهد — هم می‌توانید مستقیم از پروکسی داخلی آن استفاده کنید، هم سرویس‌هایی مثل 3x-ui / Xray، WireGuard، AmneziaWG، Hysteria 2 و MTProxyMax را رویش سوار کنید، و هم با دستور hopguard client مستقیماً از کامپیوتر (ویندوز/لینوکس) یا روتر بدون سرور ایران به یک سرور خارج وصل شوید.
-***✨***
- ویژگی‌های کلیدی نسخه v1:
-• ۴ ترنسپورت رمزنگاری‌شده (TCP+TLS، WSS، WS-Mux، TCP-Mux) با جابه‌جایی خودکار هنگام اختلال یا قطعی ۶-پکتی
-• حالت تک‌سرور (hopguard client) برای اتصال مستقیم سیستم شخصی یا روتر به فقط ۱ سرور خارج با پروکسی لوکال SOCKS5 و HTTP
-• پورت‌هاپینگ هوشمند (Port-Hopping) + چنداتصاله (Connection Pool) برای عبور از DPI
-• پروکسی داخلی SOCKS5 و HTTP/HTTPS با احراز هویت، محدودیت کاربر/حجم و تولید مستقیم QR Code در ترمینال
-• پشتیبانی از حالت معکوس (Reverse-Dial)، سرور خارجی پشتیبان (Multi-Exit Failover) و کلودفلر CDN
-• نصب و راه‌اندازی زیر ۳ دقیقه، توکن جفت‌سازی، داشبورد ترمینال (TUI)، پنل وب و ربات مدیریت تلگرام
-***📥***
- نصب سریع روی لینوکس:
-curl -fsSL 
-[https://raw.githubusercontent.com/SamNet-dev/hopguard/main/scripts/install.sh](https://raw.githubusercontent.com/SamNet-dev/hopguard/main/scripts/install.sh)
- | sudo bash
-***🔗***
- لینک پروژه در گیت‌هاب:
-[https://github.com/SamNet-dev/hopguard](https://github.com/SamNet-dev/hopguard)
-***📖***
- معرفی فارسی (README):
-[https://github.com/SamNet-dev/hopguard/blob/main/README.fa.md](https://github.com/SamNet-dev/hopguard/blob/main/README.fa.md)
-***🛠***
- راهنمای کامل و قدم‌به‌قدم فارسی:
-[https://github.com/SamNet-dev/hopguard/blob/main/docs/GUIDE.fa.md](https://github.com/SamNet-dev/hopguard/blob/main/docs/GUIDE.fa.md)
-***⭐️***
- اگر براتون مفید بود حتماً به پروژه در گیت‌هاب ستاره بدید!
-
----
-
-### 🕒 2026-12-12 20:23:37 UTC
-Currently cooking way too hard on a project I did few months ago but I got stuck on some shit. 
-Running 20 Gemini Neon (high) sub agents in parallel to fix and publish it finally.
-
----
-
-### 🕒 2026-12-12 06:41:41 UTC
-***🚀***
- انتشار نسخه جدید MTProxyMax v1.5-LTS
-نسخه جدید و پایدار MTProxyMax با امکانات بزرگ مدیریتی، ارتقای هسته و بهینه‌سازی‌های گسترده منتشر شد:
-***✨***
- مهم‌ترین ویژگی‌های جدید:
-***🖥***
- پنل وب مدیریت (Admin Web UI):
-مدیریت کاربران MTProto و Telemt WEB، مشاهده وضعیت سرور، لاگ‌های امنیتی و خروجی گزارش HTML/CSV مستقیماً از مرورگر با احراز هویت توکنی (mtproxymax webui).
-***🔐***
- پورتال کاربری نسخه ۲ (Self-Service Portal v2):
-بررسی حجم مصرفی، تاریخ انقضا، لینک اتصال و QR Code بدون افشای لیست کاربران (با هش SHA-256).
-***🌐***
- مدیریت کامل Telemt WEB Proxy:
-شناسایی و ایمپورت امن تنظیمات WEB، تولید آماده کانفیگ‌های NGINX / Caddy / HAProxy، مدیریت کامل از CLI و ربات تلگرام، و بکاپ‌گیری و بازگشت خودکار در صورت خطا.
-***⚙️***
- ارتقای هسته Rust (Telemt 3.5.9 ← 3.5.17):
-بهبود پایداری تونل‌های Middle-End، رفع گلوگاه‌های ارسال ترافیک، قابلیت‌های جدید JSON API و پایداری بالاتر در بیلد و آپدیت بدون قطع سرویس فعال.
-***🛠***
- رفع باگ‌ها و بهینه‌سازی‌ها:
-• حفظ تنظیمات ME NAT برای سرورهای پشت تونل و WireGuard
-• دستورات سریع ریست ترافیک روزانه (traffic reset-all / reset-users)
-• رفع باگ دکمه‌های تایید و ارسال لینک همراه با QR در ربات تلگرام
-• اصلاح متریک‌های upload-test و بازبینی امنیتی کل کدبیس (تست‌شده در ۸ محیط مختلف لینوکس)
-***⬆️***
- آپدیت سریع روی سرور فعلی:
-mtproxymax self-update
-***🔗***
- :
-[https://github.com/SamNet-dev/MTProxyMax](https://github.com/SamNet-dev/MTProxyMax)
+### 🕒 2026-12-13 18:12:14 UTC
+Building RouteCraft SimOS v1
 
 ---
 
