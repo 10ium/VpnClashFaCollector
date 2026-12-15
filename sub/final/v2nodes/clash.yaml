@@ -465,8 +465,11 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 165.231.104.218:8443, server: 165.231.104.218, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 5524a128-0265-49bb-9e9f-98d2b226b7bb, servername: api-v2.adhara.gripe, host: api-v2.adhara.gripe, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 45.92.143.22:443, server: 45.92.143.22, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b, servername: 95e489t.pl17.hopnode.icu, host: 95e489t.pl17.hopnode.icu, path: /, reality-opts: {public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4, short-id: 1463e3da6fb051f8}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: op.bcv1.com:11000, server: op.bcv1.com, port: 11000, type: trojan, password: 38208e6f-9957-403d-a363-ab64e9664262, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: op.bcv1.com:11000 2, server: op.bcv1.com, port: 11000, type: trojan, password: da2ba9e8-dccd-44a5-ac80-dacbe128609c, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 79.182.72.1:443, server: 79.182.72.1, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 63752397-93b6-4508-960e-d02af372e220, servername: 4d4f0et.ee5.safetunn.shop, host: 4d4f0et.ee5.safetunn.shop, path: /, reality-opts: {public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI, short-id: e8295d03424ff37a}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 80.66.79.158:443, server: 80.66.79.158, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 70dbe40d-1974-49ab-a293-cf6063298321, servername: 90ac46t.msk1.safetunn.shop, host: 90ac46t.msk1.safetunn.shop, path: /, reality-opts: {public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24, short-id: ec25ece1e3a2ca63}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -483,24 +486,33 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - 165.231.104.218:8443
-      - 45.92.143.22:443
+      - op.bcv1.com:11000
+      - op.bcv1.com:11000 2
+      - 94.183.234.245:443
+      - 79.182.72.1:443
+      - 80.66.79.158:443
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - 165.231.104.218:8443
-      - 45.92.143.22:443
+      - op.bcv1.com:11000
+      - op.bcv1.com:11000 2
+      - 94.183.234.245:443
+      - 79.182.72.1:443
+      - 80.66.79.158:443
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - 165.231.104.218:8443
-      - 45.92.143.22:443
+      - op.bcv1.com:11000
+      - op.bcv1.com:11000 2
+      - 94.183.234.245:443
+      - 79.182.72.1:443
+      - 80.66.79.158:443
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -516,24 +528,33 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 165.231.104.218:8443
-      - 45.92.143.22:443
+      - op.bcv1.com:11000
+      - op.bcv1.com:11000 2
+      - 94.183.234.245:443
+      - 79.182.72.1:443
+      - 80.66.79.158:443
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 165.231.104.218:8443
-      - 45.92.143.22:443
+      - op.bcv1.com:11000
+      - op.bcv1.com:11000 2
+      - 94.183.234.245:443
+      - 79.182.72.1:443
+      - 80.66.79.158:443
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 165.231.104.218:8443
-      - 45.92.143.22:443
+      - op.bcv1.com:11000
+      - op.bcv1.com:11000 2
+      - 94.183.234.245:443
+      - 79.182.72.1:443
+      - 80.66.79.158:443
   - name: دانلود منیجر 📥
     type: select
     proxies:
