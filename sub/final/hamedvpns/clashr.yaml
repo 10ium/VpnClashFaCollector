@@ -5,46 +5,81 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: hamedvpns, server: 45.132.179.81, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb, servername: ru-out.eclipsecore.is, host: ru-out.eclipsecore.is, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: p7hAMp-JGcXnIBeblvzthsNHE-sA0ezvShDxASW5oQw, short-id: c167e57472d8b20e}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇳🇱 Netherlands - hamedvpns 3, server: 78.232.128.63, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 1344c9eb-e1ca-460c-904e-1c83c3f9b97d, servername: www.microsoft.com, host: www.microsoft.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: E11yZt9GgRLgsRtzcIU3bgP2RRIf-A_bDEcEGGZPLQk, short-id: 6c0edf2c}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇷🇴 Romania - hamedvpns 4, server: 162.249.125.152, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 39a3a902-ac58-4039-8556-a16f7ee3d0fe, servername: www.microsoft.com, host: www.microsoft.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: EJs7N_nnKvhzDvtMpbztdeE8b_KZUxSC8DVTo0Qq5V4, short-id: 312cc83c}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇫🇷 France - hamedvpns 5, server: 88.218.42.25, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 6acbb906-839c-47eb-971a-9a1c4181c0d2, servername: www.microsoft.com, host: www.microsoft.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: WQKkH8fhUL1HScfGdaVTAtCS-F1D5f-7NJgJ2gdwRyU, short-id: 9c16f325}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇩🇪 Germany - hamedvpns 1, server: 43.165.5.26, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 745ea82b-6b0b-4e43-9647-1e395cfe7b52, servername: www.microsoft.com, host: www.microsoft.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: PazJ-i3AKotXVHr9rXwoh2Yb6oBUNED5AlVJi7ZwuGA, short-id: 3a6b5256}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇩🇪 Germany - hamedvpns 6, server: 43.165.5.27, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 7c179faf-f0cb-4472-b5be-7682a23707b4, servername: www.microsoft.com, host: www.microsoft.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: FtcYfXkdV1DuKXGGbG_UbJmyq1Pf1skJ_0g3DIOZARU, short-id: 2f259235}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇩🇪 Germany - hamedvpns 2, server: 43.165.7.185, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 8a3f7f73-1959-46ce-8f04-1b657ea56715, servername: www.microsoft.com, host: www.microsoft.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 5MU2xZRm3k2e1hqcTQ5PZxtf1qQSC8GA5FW-Is0cTSQ, short-id: ef93f16f}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -72,7 +107,12 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - hamedvpns
+      - 🇳🇱 Netherlands - hamedvpns 3
+      - 🇷🇴 Romania - hamedvpns 4
+      - 🇫🇷 France - hamedvpns 5
+      - 🇩🇪 Germany - hamedvpns 1
+      - 🇩🇪 Germany - hamedvpns 6
+      - 🇩🇪 Germany - hamedvpns 2
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
