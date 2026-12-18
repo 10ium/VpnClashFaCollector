@@ -5,88 +5,81 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: 🇮🇷 @IranProxyPlus, server: 179.254.94.184, port: 8443, type: hysteria2, ports: 8443, password: 0b396097d052915ef304b40d2bda6a2d, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@filembad`", server: 179.254.94.184, port: 8443, type: hysteria2, ports: 8443, password: 0b396097d052915ef304b40d2bda6a2d, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 245706 | ⚡️Telegram - t.me/SOSkeyNET, server: 179.254.94.184, port: 8443, type: hysteria2, ports: 8443, password: 0b396097d052915ef304b40d2bda6a2d, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: Hamedvpns, server: 2cgn5kmj.easyiran.org, port: 27258, type: hysteria2, ports: 27258, password: axnwxoixb51k5fha, obfs: salamander, obfs-password: fslwb6bll5cf5duq, sni: 2cgn5kmj.easyiran.org, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 245694 | ⚡️Telegram - t.me/SOSkeyNET, server: 66.90.116.144, port: 443, type: hysteria2, ports: 443, password: ff7af332-575f-4078-b4cc-0c6945a90fa6, sni: app.streamru30.net, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 245693 | ⚡️Telegram - t.me/SOSkeyNET, server: 159.223.157.129, port: 8443, type: hysteria2, ports: 8443, password: suAmQS9LlInNq4Wumh-FUF4GGlpgmG_g, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 245692 | ⚡️Telegram - t.me/SOSkeyNET, server: 130.61.50.75, port: 6443, type: hysteria2, ports: 6443, password: zhangyang, sni: 130.61.50.75, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@filembad`", server: 171.22.183.158, port: 42848, type: hysteria2, ports: 42848, password: 04920673-035c-410d-94e4-5b1469d3fb6f, sni: 171.22.183.158, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@filembad` 2", server: 91.211.27.231, port: 42848, type: hysteria2, ports: 42848, password: 04920673-035c-410d-94e4-5b1469d3fb6f, sni: 171.22.183.158, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@filembad` 3", server: us-super.accuratenetworkchecker.ir, port: 37842, type: hysteria2, ports: 37842, password: StableInternet, obfs: salamander, obfs-password: jf1hn2edhv06cp6p, sni: us.accuratenetworkchecker.ir, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇮🇷 @IranProxyPlus, server: dehs5rob.easyiran.org, port: 49279, type: hysteria2, ports: 49279, password: nugyyys07r3jmobg, obfs: salamander, obfs-password: uc2o7jf2x4v7ftp7, sni: dehs5rob.easyiran.org, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 245999 | ⚡️Telegram - t.me/SOSkeyNET, server: dehs5rob.easyiran.org, port: 49279, type: hysteria2, ports: 49279, password: nugyyys07r3jmobg, obfs: salamander, obfs-password: uc2o7jf2x4v7ftp7, sni: dehs5rob.easyiran.org, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: Hamedvpns, server: dehs5rob.easyiran.org, port: 49279, type: hysteria2, ports: 49279, password: nugyyys07r3jmobg, obfs: salamander, obfs-password: uc2o7jf2x4v7ftp7, sni: dehs5rob.easyiran.org, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -114,13 +107,12 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - 🇮🇷 @IranProxyPlus
       - "@filembad`"
-      - 245706 | ⚡️Telegram - t.me/SOSkeyNET
+      - "@filembad` 2"
+      - "@filembad` 3"
+      - 🇮🇷 @IranProxyPlus
+      - 245999 | ⚡️Telegram - t.me/SOSkeyNET
       - Hamedvpns
-      - 245694 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245693 | ⚡️Telegram - t.me/SOSkeyNET
-      - 245692 | ⚡️Telegram - t.me/SOSkeyNET
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
