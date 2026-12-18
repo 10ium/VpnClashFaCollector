@@ -465,8 +465,15 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: " ", server: 196.196.148.85, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839, servername: 5d0319t.nl7.h1clayd.click, host: 5d0319t.nl7.h1clayd.click, path: /, reality-opts: {public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs, short-id: 361d0dd59c70516f}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "", server: uk01a.anyco.vip, port: 443, type: vmess, uuid: 9242ddb3-4b5c-451e-890a-7d7294a28f8f, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: uk01a.anyco.vip, network: ws, ws-opts: {path: /ccLS/fsldse_192.m3u8, headers: {Host: www.bing.com}}, udp: true, tfo: false}
+  - {name: " ", server: sclass-c2.catcat321.com, port: 20003, type: trojan, password: ca71cf46-cebd-42f1-8c1f-42f60dac6246, sni: hk.catxstar.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "  2", server: 207.244.243.12, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: a33f9fb8-51bb-46d0-8d3a-6b54fdc15943, servername: www.cloudflare.com, host: www.cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg, short-id: d5f348390b201e86}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "  3", server: 196.196.148.85, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839, servername: 5d0319t.nl7.h1clayd.click, host: 5d0319t.nl7.h1clayd.click, path: /, reality-opts: {public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs, short-id: 361d0dd59c70516f}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "", server: 157.254.251.17, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: " 2", server: 178.94.213.8, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: " 3", server: 178.93.212.170, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: " 4", server: 178.93.212.222, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: " 5", server: 78.105.114.15, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: " 6", server: 92.113.194.8, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -484,7 +491,14 @@ proxy-groups:
     type: select
     proxies:
       - " "
+      - "  2"
+      - "  3"
       - ""
+      - " 2"
+      - " 3"
+      - " 4"
+      - " 5"
+      - " 6"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
@@ -492,7 +506,14 @@ proxy-groups:
     tolerance: 50
     proxies:
       - " "
+      - "  2"
+      - "  3"
       - ""
+      - " 2"
+      - " 3"
+      - " 4"
+      - " 5"
+      - " 6"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
@@ -500,7 +521,14 @@ proxy-groups:
     tolerance: 50
     proxies:
       - " "
+      - "  2"
+      - "  3"
       - ""
+      - " 2"
+      - " 3"
+      - " 4"
+      - " 5"
+      - " 6"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -517,7 +545,14 @@ proxy-groups:
     interval: 600
     proxies:
       - " "
+      - "  2"
+      - "  3"
       - ""
+      - " 2"
+      - " 3"
+      - " 4"
+      - " 5"
+      - " 6"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
@@ -525,7 +560,14 @@ proxy-groups:
     interval: 600
     proxies:
       - " "
+      - "  2"
+      - "  3"
       - ""
+      - " 2"
+      - " 3"
+      - " 4"
+      - " 5"
+      - " 6"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
@@ -533,7 +575,14 @@ proxy-groups:
     interval: 600
     proxies:
       - " "
+      - "  2"
+      - "  3"
       - ""
+      - " 2"
+      - " 3"
+      - " 4"
+      - " 5"
+      - " 6"
   - name: دانلود منیجر 📥
     type: select
     proxies:
