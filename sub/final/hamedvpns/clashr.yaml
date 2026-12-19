@@ -5,46 +5,46 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: Hamedvpns, server: dehs5rob.easyiran.org, port: 49279, type: hysteria2, ports: 49279, password: nugyyys07r3jmobg, obfs: salamander, obfs-password: uc2o7jf2x4v7ftp7, sni: dehs5rob.easyiran.org, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: hamedvpns, server: o9rsajhx.zibayeman.com, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 970a65a8-11e8-41f8-a532-97c121b20484, servername: o9rsajhx.zibayeman.com, alpn: [h2%2Chttp%2F1.1%2Ch3], network: ws, ws-opts: {path: /, headers: {Host: o9rsajhx.zibayeman.com}}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - Hamedvpns
+      - hamedvpns
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - Hamedvpns
+      - hamedvpns
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - Hamedvpns
+      - hamedvpns
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - Hamedvpns
+      - hamedvpns
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - Hamedvpns
+      - hamedvpns
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - Hamedvpns
+      - hamedvpns
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -72,7 +72,7 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - Hamedvpns
+      - hamedvpns
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
