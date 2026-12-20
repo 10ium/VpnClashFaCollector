@@ -465,19 +465,9 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 4, server: 82.38.31.178, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: k1dBOmOB4oqi7Ump37a1bQ, udp: true, tfo: false}
-  - {name: 1, server: 47.74.18.249, port: 5555, type: ss, cipher: aes-256-gcm, password: !<str> 123456, udp: true, tfo: false}
-  - {name: 3, server: 8.209.221.90, port: 5555, type: ss, cipher: aes-256-gcm, password: !<str> 123456, udp: true, tfo: false}
-  - {name: 2, server: 8.216.14.94, port: 5555, type: ss, cipher: aes-256-gcm, password: !<str> 123456, udp: true, tfo: false}
-  - {name: 5, server: 38.114.120.221, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: 13, server: 185.215.132.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: 16, server: gold.zweshop.ir, port: 2053, type: vless, tls: true, packet-encoding: xudp, uuid: 10b7b103-bb2f-47ce-a7f4-665172253743, servername: cf.dvsv.ir, alpn: [h2], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: /}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 7, server: sc-thenetherlands1.09vpn.com, port: 80, type: vless, tls: true, packet-encoding: xudp, uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf, network: ws, ws-opts: {path: /vless/, headers: {Host: sc-thenetherlands1.09vpn.com}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 6, server: 95.174.68.188, port: 14430, type: vless, tls: true, packet-encoding: xudp, uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0, servername: 95.174.68.188, network: ws, ws-opts: {path: /vless, headers: {Host: 95.174.68.188}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 11, server: ci.cloudof1.ir, port: 2053, type: vless, tls: true, packet-encoding: xudp, uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15, host: ci.cloudof1.ir, path: /, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@FreakConfig", server: 104.21.3.99, port: 443, type: vmess, uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, network: ws, ws-opts: {path: /truth, headers: {Host: www.windowsmsidownloads.com}}, udp: true, tfo: false}
-  - {name: "@FreakConfig 2", server: 188.114.96.1, port: 443, type: vmess, uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: www.windowsmsidownloads.com, network: ws, ws-opts: {path: /truth, headers: {Host: www.windowsmsidownloads.com}}, udp: true, tfo: false}
-  - {name: "@FreakConfig 3", server: 188.114.96.2, port: 443, type: vmess, uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: www.windowsmsidownloads.com, network: ws, ws-opts: {path: /truth, headers: {Host: www.windowsmsidownloads.com}}, udp: true, tfo: false}
+  - {name: 🇳🇱 4 NL, server: 51.158.206.26, port: 23576, type: vless, tls: true, packet-encoding: xudp, uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5, servername: fuck.rkn, host: fuck.rkn, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s, short-id: 01}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 1, server: ov-germany1.09vpn.com, port: 80, type: vless, tls: true, packet-encoding: xudp, uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26, network: ws, ws-opts: {path: /vless/, headers: {Host: OV-Germany1.09vpn.com}}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: ">>@V2rayNG3::XX", server: 149.88.23.207, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -494,57 +484,27 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - 4
+      - 🇳🇱 4 NL
       - 1
-      - 3
-      - 2
-      - 5
-      - 13
-      - 16
-      - 7
-      - 6
-      - 11
-      - "@FreakConfig"
-      - "@FreakConfig 2"
-      - "@FreakConfig 3"
+      - ">>@V2rayNG3::XX"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - 4
+      - 🇳🇱 4 NL
       - 1
-      - 3
-      - 2
-      - 5
-      - 13
-      - 16
-      - 7
-      - 6
-      - 11
-      - "@FreakConfig"
-      - "@FreakConfig 2"
-      - "@FreakConfig 3"
+      - ">>@V2rayNG3::XX"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - 4
+      - 🇳🇱 4 NL
       - 1
-      - 3
-      - 2
-      - 5
-      - 13
-      - 16
-      - 7
-      - 6
-      - 11
-      - "@FreakConfig"
-      - "@FreakConfig 2"
-      - "@FreakConfig 3"
+      - ">>@V2rayNG3::XX"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -560,57 +520,27 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 4
+      - 🇳🇱 4 NL
       - 1
-      - 3
-      - 2
-      - 5
-      - 13
-      - 16
-      - 7
-      - 6
-      - 11
-      - "@FreakConfig"
-      - "@FreakConfig 2"
-      - "@FreakConfig 3"
+      - ">>@V2rayNG3::XX"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 4
+      - 🇳🇱 4 NL
       - 1
-      - 3
-      - 2
-      - 5
-      - 13
-      - 16
-      - 7
-      - 6
-      - 11
-      - "@FreakConfig"
-      - "@FreakConfig 2"
-      - "@FreakConfig 3"
+      - ">>@V2rayNG3::XX"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 4
+      - 🇳🇱 4 NL
       - 1
-      - 3
-      - 2
-      - 5
-      - 13
-      - 16
-      - 7
-      - 6
-      - 11
-      - "@FreakConfig"
-      - "@FreakConfig 2"
-      - "@FreakConfig 3"
+      - ">>@V2rayNG3::XX"
   - name: دانلود منیجر 📥
     type: select
     proxies:
