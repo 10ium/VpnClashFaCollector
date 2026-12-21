@@ -465,11 +465,7 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: "@vasl_bashim", server: 82.38.31.61, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: oZIoA69Q8yhcQV8ka3Pa3A, udp: true, tfo: false}
-  - {name: "@vasl_bashim`", server: 141.98.101.178, port: 443, type: ss, cipher: aes-128-gcm, password: shadowsocks, udp: true, tfo: false}
-  - {name: "@vasl_bashim 2", server: 185.176.204.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
   - {name: 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`, server: de.vizonet.packetfastx.ir, port: 19447, type: vless, tls: true, packet-encoding: xudp, uuid: 9c999b98-0b75-4af4-8324-249946a8fd38, servername: de.vizonet.packetfastx.ir, alpn: [http%2F1.1], network: ws, ws-opts: {path: /dews, headers: {Host: de.vizonet.packetfastx.ir}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vasl_bashim 3", server: shopm.mobile-signal.sbs, port: 2021, type: vless, tls: true, packet-encoding: xudp, uuid: add6750c-5246-4a7a-a787-1a30458dd624, servername: www.google.com, host: www.google.com, path: /, reality-opts: {public-key: SaAd3Oi1GIqXWBBP8BkLwfvLLjEMOzrXxKvfMDTv0So, short-id: a6dcac6ca821f5e3}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -486,33 +482,21 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -528,33 +512,21 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: دانلود منیجر 📥
     type: select
     proxies:

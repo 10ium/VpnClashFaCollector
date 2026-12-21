@@ -5,74 +5,46 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: "@vasl_bashim", server: 82.38.31.61, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: oZIoA69Q8yhcQV8ka3Pa3A, udp: true, tfo: false}
-  - {name: "@vasl_bashim`", server: 141.98.101.178, port: 443, type: ss, cipher: aes-128-gcm, password: shadowsocks, udp: true, tfo: false}
-  - {name: "@vasl_bashim 2", server: 185.176.204.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
   - {name: 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`, server: de.vizonet.packetfastx.ir, port: 19447, type: vless, tls: true, packet-encoding: xudp, uuid: 9c999b98-0b75-4af4-8324-249946a8fd38, servername: de.vizonet.packetfastx.ir, alpn: [http%2F1.1], network: ws, ws-opts: {path: /dews, headers: {Host: de.vizonet.packetfastx.ir}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vasl_bashim 3", server: shopm.mobile-signal.sbs, port: 2021, type: vless, tls: true, packet-encoding: xudp, uuid: add6750c-5246-4a7a-a787-1a30458dd624, servername: www.google.com, host: www.google.com, path: /, reality-opts: {public-key: SaAd3Oi1GIqXWBBP8BkLwfvLLjEMOzrXxKvfMDTv0So, short-id: a6dcac6ca821f5e3}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -100,11 +72,7 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - "@vasl_bashim"
-      - "@vasl_bashim`"
-      - "@vasl_bashim 2"
       - 🇬🇧 @vasl_bashim 📊 57.68 GB | ⏳ 1`
-      - "@vasl_bashim 3"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
