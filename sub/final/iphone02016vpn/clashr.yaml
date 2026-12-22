@@ -5,88 +5,53 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: 🇳🇱 6 🇳🇱 NL, server: 82.38.31.184, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: k1dBOmOB4oqi7Ump37a1bQ, udp: true, tfo: false}
-  - {name: 🇳🇱 7 🇳🇱 NL, server: 82.38.31.211, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: k1dBOmOB4oqi7Ump37a1bQ, udp: true, tfo: false}
-  - {name: 3 🇸🇪 SE, server: 138.199.55.243, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: 🇺🇸 2 🇺🇸 US, server: 40.27.216.54, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: 🇩🇪 1 🇩🇪 DE, server: 159.69.25.32, port: 2053, type: trojan, password: 790c6741-ea40-4af2-99e5-8eaf193d8acc, sni: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id, skip-cert-verify: false, network: ws, ws-opts: {path: "/tr/xgIpW572ghv1vWk0aW9?ed=2560", headers: {Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id}}, udp: true, tfo: false}
-  - {name: 5, server: sc-thenetherlands1.09vpn.com, port: 80, type: vless, tls: true, packet-encoding: xudp, uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf, network: ws, ws-opts: {path: /vless/, headers: {Host: sc-thenetherlands1.09vpn.com}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 8 🇦🇹 AT, server: 62.60.239.64, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 8be01479-c393-53a3-aa52-2793f97f54cc, servername: gateway.icloud.com, host: gateway.icloud.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: Lt3GnE-zQF-EY4k041mX1Dk0CF0MaAF7Z8IvdoynpFE, short-id: 702d9123b1ff57d9}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@TurboConfigs🇩🇪تانل‌وصل‌و", server: 153.76.112.172, port: 9090, type: vless, tls: true, packet-encoding: xudp, uuid: 0d7fc4a8-3333-4bdd-ac2c-6556d0a0df13, host: tgju.org, path: /@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@TurboConfigs🇩🇪منطقه‌ای‌", server: 2a0f, port: 9095, type: vless, tls: true, packet-encoding: xudp, uuid: 97d1af6d-10a6-4130-8c0d-50cfc812fddc, host: tgju.org, path: /@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -114,13 +79,8 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - 🇳🇱 6 🇳🇱 NL
-      - 🇳🇱 7 🇳🇱 NL
-      - 3 🇸🇪 SE
-      - 🇺🇸 2 🇺🇸 US
-      - 🇩🇪 1 🇩🇪 DE
-      - 5
-      - 8 🇦🇹 AT
+      - "@TurboConfigs🇩🇪تانل‌وصل‌و"
+      - "@TurboConfigs🇩🇪منطقه‌ای‌"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
