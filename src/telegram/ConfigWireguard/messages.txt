@@ -1,5 +1,116 @@
 # آرشیو کانال: @ConfigWireguard
-بروزرسانی: 2026-12-21 19:40:35 UTC
+بروزرسانی: 2026-12-22 02:02:56 UTC
+
+### 🕒 2026-12-21 22:30:00 UTC
+> ↪️ **Forwarded**
+
+هنوز پست قبلی سرد نشده، نسخه v0.5.0 هم اومد بیرون 
+***😂***
+البته پروژه سبکیه سر همون آپدیت دادنش سخت نیست.
+تغییرات جدید تو این نسخه:
+***1️⃣***
+ تشخیص خودکار و اسکن پروژه:
+packmux init --auto
+پوشه پروژه رو اسکن می‌کنه و استک‌های
+Go / Rust / Python / Node / Bash
+رو تشخیص می‌ده. وابستگی‌های پایتون هم خودکار به پکیج‌های بومی آلپاین مپ می‌شن.
+قبل از بیلد هم با شماره خط بهتون می‌گه اگه جایی تو کد مسیرهای
+/sdcard
+یا Termux یا raw ping هاردکد شده باشه تا رو گوشی بدون روت به خطا نخورید.
+***2️⃣***
+ بیلد مستقیم روی GitHub Actions:
+دیگه لازم نیست Java و apktool رو سیستم خودتون نصب کنید. کافیه تو workflow ریپوتون اینو بذارید تا خود گیت‌هاب APK رو بیلد کنه:
+uses: arshiacomplus/packmux@v0.5.0
+***3️⃣***
+ امضا و Keystore رسمی:
+با دستور زیر یه keystore استاندارد می‌سازه و خروجی Base64 آماده برای GitHub Secrets تحویل می‌ده:
+packmux keygen --print-ci
+تو CI هم از طریق
+PACKMUX_KEYSTORE_B64
+و
+PACKMUX_KEYSTORE_PASS
+امضا می‌کنه تا کاربرا بتونن نسخه‌های بعدی رو مستقیم روی قبلی نصب کنن و محیط Alpine نپره.
+***4️⃣***
+ Retry و میرور دلخواه برای Alpine:
+اگه تو بوت اول اینترنت قطع شه، خودکار Retry می‌زنه و فایل نیمه‌کاره رو پاک می‌کنه که با باز کردن مجدد اپ تمیز ادامه بده. میرور دلخواه هم با فیلد زیر قابل تنظیمه:
+runtime.alpine.mirror
+***5️⃣***
+ ساپورت ادیتورها و ایجنت‌های AI:
+اضافه شدن JSON Schema برای Autocomplete تو VS Code و Neovim، فایل
+llms.txt
+، Agent Skill آماده و خروجی
+--json
+برای init و doctor. کل پروژه هم همچنان بدون هیچ وابستگی اضافه‌ای تو Go نوشته شده.
+///
+مسیر پک کردن یه اپ از صفر تا نصب روی گوشی:
+***1️⃣***
+ نصب یا آپدیت و چک کردن پیش‌نیازها:
+curl -fsSL [https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh](https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh) | sh
+packmux doctor
+***2️⃣***
+ ساخت خودکار کانفیگ داخل پوشه پروژه:
+cd /path/to/your-project
+packmux init --auto
+اگه فقط می‌خواید پیش‌نمایش و هشدارها رو ببینید، فلگ زیر رو اضافه کنید:
+--dry-run
+***3️⃣***
+ چک کردن هشدارها و آماده‌سازی:
+• حالت bundled برای Go و Rust: اگه باینری arm64 آماده نیست، همون دستور کراس‌کامپایلی که زیر Next steps چاپ شده رو بزنید.
+• حالت alpine برای Python و Node و Bash: اگه روی مسیری مثل
+/storage/emulated/0
+هشدار داد، عوضش کنید به:
+./ یا $HOME
+***4️⃣***
+ بیلد کردن APK امضاشده:
+packmux build
+***5️⃣***
+ نصب روی گوشی:
+adb install -r <app.id>.apk
+حالت bundled همون لحظه و آفلاین باز می‌شه. حالت alpine فقط بار اول آلپاین و پکیج‌ها رو بوت‌استرپ می‌کنه و از دفعه دوم مستقیم بالا میاد.
+لینک ریلیز v0.5.0:
+[https://github.com/arshiacomplus/packmux/releases/tag/v0.5.0](https://github.com/arshiacomplus/packmux/releases/tag/v0.5.0)
+[@acplus_channel](https://t.me/acplus_channel)
+[@arshiacomplus](https://t.me/arshiacomplus)
+
+---
+
+### 🕒 2026-12-21 19:53:02 UTC
+> ↪️ **Forwarded**
+
+خب مطمعنم تا حالا همه اسکریپت نویس یا ابزار(tool) نویس های عزیز یه  ابزار ترمینالی (CLI/TUI)با Go، Python یا node و... نوشته ان و تهش که میخواستن بدن دست کاربر اندروید، بعدش مجبور بشن بگن که:« اول termux رو از F-droid بریز، بعد pkg update بزن، بعد ازن دستور curl رو پیست کن ...»
+***👨‍🦯***
+برای حل همین دردسر و مسخره بازی، packmux رو نوشتم.
+و  packmux  یه ابزار خط فرمان (نوشته شده با Golang و فقط با یه دپندنسی) هست که بدون نیاز به گردل یا اندروید استودیو، پروژه CLI/TUI شما رو ظرف چند ثانیه(بسته به پروژه و دولوپر 
+***😂***
+) تبدیل به یک فایل apk  مستقل میکنه.
+دو روش اجرا داره:
+حالت bundled: برای باینری‌های استاتیک (Go/rust/c) بدون نیاز به اینترنت خروجی کمتر از ۲ مگ( بسته به پروژه)
+Target Sdk : 33
+حالت alpine: برای پروژه های python/node/bash با proot پچ‌شده، تو اولین اجرا Alpine linux رو بوت استرپ می‌کنه و پکیج های بدون نیاز به روت یا ترموکس بالا میاره.
+رو گوشی آندروید ۱۳ خودمم تست شده:
+اسکریپت قدیمی 
+[warpscanner ](http://GitHub.com/arshiacomplus/Warpscanner)
+(python   + icmplib + cryptography 
+***☠️***
+ +  rich)
+ رو فقط با یه فایل packmux.yaml و تغییر یک مسیر خروجی، تبدیل کردم به یک apk با حجم کمتر از 862 کیلوبایت؛ روی گوشی نصب شد، 72 پکیج الپاین رو خودش گرفت و اوکی بود.
+سه دستور تر تمیز و دولوپر فرندلی داریم:
+curl -fsSL https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh | sh
+packmux init
+packmux build
+اگه مشکلی تو استفاده داشتید خیلی تمیز و شیک بدید به ai براتون پکش کنه پکیج ام خیلی سبکه دو سوته حله به ریپو skill.Md و 
+[agents.MD](http://agents.MD/)
+ و فایل های مورد نیاز ai ها ام اد میکنم خواستید از اون برای پک کردن استفاده کنید 
+خیلی راحت متوجه بشن و درگیر نشید الکی
+سورس و دمو و ریلیز ها(v0.3.0):
+[GitHub.com/arshiacomplus/packmux](http://GitHub.com/arshiacomplus/packmux)
+پ.ن: اگه روی دستگاه دیگه ام( مخصوصا اندروید ۱۴ و ۱۵) تست کردید یا ایده ای داشتید بگید، خوشحال میشم یه فیدبیکی چیزی بهم بدید
+***❤️***
+﻿
+[@acplus_channel](https://t.me/acplus_channel)
+[@arshiacomplus](https://t.me/arshiacomplus)
+
+---
 
 ### 🕒 2026-12-21 15:49:01 UTC
 پل ArgoVPN
