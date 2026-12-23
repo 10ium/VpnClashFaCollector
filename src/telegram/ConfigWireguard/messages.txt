@@ -1,5 +1,149 @@
 # آرشیو کانال: @ConfigWireguard
-بروزرسانی: 2026-12-22 17:24:40 UTC
+بروزرسانی: 2026-12-23 00:06:34 UTC
+
+### 🕒 2026-12-22 17:46:40 UTC
+> ↪️ **Forwarded**
+
+**Mewser v0.2.0 منتشر شد**
+نسخه‌ی جدید میوزر با معماری کاملاً بازنویسی‌شده برای سرچ و وب‌گردی متنی روی بستر تونل DNS و MasterDnsVPN منتشر شد.
+**فرقش با نسخه‌ی قبلی چیه؟**
+• نسخه‌ی قبلی فقط یک مرورگر دسکتاپی سنگین بر پایه‌ی GTK بود و ستاپش دردسر داشت؛ در نسخه‌ی جدید همه‌چیز به یک سرویس محلی سبک روی 
+`127.0.0.1`
+ با رابط وب آفلاین تبدیل شده که مستقیم توی مرورگر خودتون باز می‌شه.
+• کلاینت MasterDnsVPN داخل خود اپ و فایل‌های اجرایی باندل شده و دیگه نیازی به اجرای جداگانه‌ی تونل روی سیستم یا گوشی ندارید.
+• روی اندروید به صورت سرویس پس‌زمینه و با Chrome Custom Tabs بالا میاد و اسلات VPN سیستم‌عامل رو اشغال نمی‌کنه.
+• متن صفحات و نتایج سرچ سمت سرور با 
+`zstd`
+ فشرده می‌شن تا روی تونل DNS سبک و سریع باز بشن.
+• علاوه بر لینوکس، الان برای اندروید 
+`arm64-v8a`
+، ویندوز و مک هم بیلد آماده داره.
+**دانلود و سورس پروژه:**
+[https://github.com/arshiacomplus/Mewser/releases/tag/v0.2.0](https://github.com/arshiacomplus/Mewser/releases/tag/v0.2.0)
+///
+**سرور تست پابلیک**
+برای تست سریع بدون نیاز به سرور، وارد بخش 
+`Settings`
+ بشید، ریزالورهای سالم نت خودتون رو وارد کنید و این مشخصات رو بذارید:
+• 
+**Tunnel Domain:**
+ 
+`n2.acp.us.ci`
+• 
+**Encryption Method:**
+ 
+`1`
+• 
+**Encryption Key:**
+ 
+`ec2bdff56e21c6cab4e845abe83fc37d`
+• 
+**Transport Mode:**
+ 
+`Fixed TCP`
+• 
+**Gateway Endpoint:**
+ 
+`127.0.0.1:4040`
+• 
+**Gateway Auth Token:**
+ 
+`1572b45d6a58ef70e38e970b64ad702b2c4bc8f8958e99dbe9cf06c95637cc5b`
+این نود روی حالت 
+`Fixed-TCP`
+ فقط به گیت‌وی میوزر قفل شده و صرفاً برای تست پروژه‌ست.
+///
+**ستاپ سریع سرور شخصی مثل همین در ۳ قدم**
+۱. توی پنل DNS دامینتون دو رکورد بسازید: یک رکورد 
+`A`
+ به اسم 
+`ns1.example.com`
+ با مقدار IPv4 سرور و ابر خاموش، و یک رکورد 
+`NS`
+ به اسم 
+`t.example.com`
+ با مقدار 
+`ns1.example.com`
+.
+۲. این دستور رو روی سرور لینوکسی اجرا کنید تا هم گیت‌وی میوزر و هم سرور MasterDnsVPN با حالت امن 
+`Fixed-TCP`
+ یک‌جا نصب و کانفیگ بشن:
+curl -fsSL https://raw.githubusercontent.com/arshiacomplus/Mewser/main/scripts/install-gateway.sh | sudo bash -s -- --with-masterdns --domain t.example.com --tunnel tcp
+۳. توی فایروال فقط پورت 
+`53`
+ روی UDP رو باز کنید و پورت 
+`4040`
+ بسته بمونه:
+sudo ufw allow 53/udp
+آخر نصب همه‌ی مشخصات لازم چاپ می‌شه؛ کافیه همونا رو توی صفحه‌ی 
+`Settings`
+ کپی کنید و 
+`Connect`
+ رو بزنید.
+باگ یا پیشنهادی بود توی Issueهای گیت‌هاب یا کامنت‌ها بگید.
+[@acplus_channel](https://t.me/acplus_channel)
+[@arshiacomplus](https://t.me/arshiacomplus)
+
+---
+
+### 🕒 2026-12-22 17:46:40 UTC
+> ↪️ **Forwarded**
+
+آپدیت  نسخه v0.5.1 منتشر شد.
+این نسخه بعد از یه ممیزی کامل روی سورس و تست واقعی نصب و آپدیت روی گوشی آماده شده و چند تا باگ مهم و امنیتی رو بسته:
+***1️⃣***
+ آپدیت درجا برای اپ‌های Alpine:
+قبلاً فایل
+/.packmux_ready
+فقط چک می‌کرد محیط نصب شده یا نه. الان هشِ میرور، پکیج‌ها و دستورات
+setup
+رو نگه می‌داره. وقتی نسخه جدید اپ رو روی قبلی نصب کنید، اگه پکیج جدیدی اضافه شده باشه خودش می‌فهمه و نصبش می‌کنه بدون اینکه کل محیط بپره.
+***2️⃣***
+ امنیت بیشتر موقع امضای APK:
+پسوردهای Keystore دیگه روی خط فرمان به
+apksigner
+و
+keytool
+پاس داده نمی‌شن و امن‌تر از طریق متغیر محیطی رد می‌شن. اگه تو CI پسورد ست باشه ولی فایل Keystore گم شده باشه هم دیگه بی‌سروصدا با کلید دیباگ امضا نمی‌کنه و همون اول خطا می‌ده.
+***3️⃣***
+ ساپورت versionCode و اینترنت برای حالت bundled:
+دو تا فیلد اختیاری جدید اضافه شده:
+app:
+  version_code: 200
+runtime:
+  network: true
+اگه
+version_code
+رو ندید، خودش خودکار از روی
+app.version
+حسابش می‌کنه. با
+[runtime.network](http://runtime.network/)
+هم می‌تونید برای اپ‌های Go و Rust دسترسی اینترنت بدید.
+***4️⃣***
+ تمیزکاری و بهبودهای زیرپوستی:
+• اکسترکت فایل‌های bundle رفت تو پس‌زمینه تا صفحه موقع آپدیت فریز نشه
+• ست شدن خودکار
+TMPDIR=/tmp
+داخل آلپاین
+• حذف خودکار پوشه‌های اضافی مثل
+*pycache*
+و
+.git
+تو زیرپوشه‌ها موقع بیلد
+• نسخه‌بندی شدن کش
+proot
+و پشتیبانی از فاصله تو مسیر خروجی داخل GitHub Action
+///
+آپدیت سریع:
+curl -fsSL https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh | sh
+برای GitHub Actions هم نسخه رو بذارید رو:
+uses: arshiacomplus/packmux@v0.5.1
+لینک ریلیز v0.5.1:
+[https://github.com/arshiacomplus/packmux/releases/tag/v0.5.1](https://github.com/arshiacomplus/packmux/releases/tag/v0.5.1)
+[@acplus_channel](https://t.me/acplus_channel)
+[@arshiacomplus](https://t.me/arshiacomplus)
+
+---
 
 ### 🕒 2026-12-22 12:03:55 UTC
 > ↪️ **Forwarded**
@@ -18,117 +162,6 @@ Hiddify V2rayNg Streisand singbox
 `vless://b749554e-a203-a634-a741-014125f43597@ip.wit.cluod.avngshop.ir:443?mode=auto&path=%2Fassets%2Fcdn%2Fb8Rt5nWe1Zh6%2Fstream&security=tls&alpn=h3%2Ch2&encryption=mlkem768x25519plus.native.0rtt.XpV_KvFUggInUohi4ZEUrXe3gdgSfjpkbwSLs9otjJsAuHx5L1IFsiyw6QaUXpAytRBrjJAMNOo4guRUpxCt8yV-OOgOV-UNnjV8wXZbajOxssC6uxemU7N2NrBTIveb1WeMXxQHaAi_-qaz0nwsQ2i6ookHY7fKlLiVafPGSkBi8ZvGWxuDhiwNVXAqIHKjxagGHsN59NmzKpp39gy0imoWSNEdwsIjChmkgmCkYMJQQXFoYcKH2xcJ8EioSQSZRbEsdVAFOiulp9l3kyxppIhjHfMcI0w4TaPE8iWU3QdtT_t_7Poo_wutoJx3itqUUytuRBPE2omKhKPG90BZ4_mZkhmFBDEf3LgD8mYihBulZThD_0iGO2C7CgkfMYq0__UU4TQDEYBF40GhZEWwUZzHyeGq_KOtcuKAVZWxUTAHJSQMlSAzrCEhbQCVguiWYyGKvywSraGdhSUuopVXNWbNvsE7gopPtDNz1oVyWXA-PDt88iDHrfd2R_zBwgt13DcQ6hB6aYOEsgK-ytJITJy1CDOULnN54TJcVPNaBtLNz2hdoBwMOqewlvS5WHG4TxQwzvdNsmlWzOWyjDWN3CLOCwdwoDpin3c_UcSg85O0-bgbwkzAe_BY-WoTVsdsvgR7z0gMAsYHcpEwH7a7itMSL8IIVjUk9pLEj3NtozkQolyJKkyttWkiftMn5IZWFbkxU_eUdLV0xMRNyflX8ulXqppKokpr0VHOQhJvE8YNiflFcZmvl_iSixFnVzh8P3p7owdsQkfLn1QwkRnFi5CMLvktTeAw4gOurhq_F7iP9YQ8aQUogHanqvBxvgS-SIa6MqGkrhNcgpFYJ6I6QdkCYyApdTYJcYIiPilqnwA1D5nN8OnKRZsmW9x76BUSX9d08Pq3IgBlJZtCuyIYj2NFMuqnrGUY4QRL2qhze8SpX4CdKnYIWOdtjKGnVlAYLqVEYiUj5ycD3Ra_anura_YeW5GtGkG6-OUeFowxOGVN_eywTAggPgtlw0ZX1pJ0jNKvaaJuP5w_Jes40tzHSEO_bye3WJt2IxCqevMtNbFhWlWyQ-eVSfs4A6soOrK8bYt_PzUnfVOjKLM_l7pDSehG6xCoD_cQFZPJVvC23ZYJTaEZJIc9pHkE2LNHgjleVylrD4o-ODEdXSPKU4NUl8fM5vQC_HozIyRvfjiVTBK_IhjKDKi1XrJPRUpI4PV305MJMgKO8bkwBehD-4FQ4nxql5xt46Ilw1Nw8KxyJ2Q0OboznDqCw_vF5LwDdmWOCVwdCwSvgrAGBSO3YEdphRK7mKyEHrUE0wW_6GWRXLYJKxtTP1dFn8vFXrSfnYNeWrxx4qxMxgmDdtQiQeBSCDVFn2wrrZqAUFa_79qD-kZKNEZX7Xo0e_ssY-MSU6Gmw3KHOPhKwNV8seonRIBmp_hSoVyIhHqkpHoxNrcyo8ORr7ge9xCkKUB-xloJkmuLrqoCxFRz-lYPWlKsicWHqvsYMhAweQF-5Fiw1VJe_mmEz3Vm5gurZ2e_yQkxFgx8U_eTpGtWU4ZhmDvWYwWtC7wCdzOs4O25CLmgvNUCM3Y&extra=%7B%22scMaxEachPostBytes%22%3A%222000000%22%2C%22scMinPostsIntervalMs%22%3A%2210%22%2C%22xPaddingBytes%22%3A%2240-400%22%2C%22xPaddingObfsMode%22%3Atrue%2C%22xPaddingKey%22%3A%22stream%22%2C%22xPaddingPlacement%22%3A%22queryInHeader%22%2C%22xPaddingMethod%22%3A%22tokenish%22%2C%22uplinkHTTPMethod%22%3A%22POST%22%2C%22xmux%22%3A%7B%22cMaxReuseTimes%22%3A%2216-64%22%2C%22hMaxRequestTimes%22%3A%22100-400%22%2C%22hMaxReusableSecs%22%3A%2260-120%22%2C%22maxConnections%22%3A%2216%22%7D%7D&insecure=0&host=dader.clinickazadi.ir&fp=chrome&type=xhttp&allowInsecure=0&sni=dader.clinickazadi.ir#%F0%9F%87%B8%F0%9F%87%AA%20CDN*Cvless://b749554e-a203-a634-a741-014125f43597@vpnosiris-id-1.avngshop.ir:443?vcn=office.net&pcs=cd6e838b9bfe31cab8b3d5c858b0d6223fe84ece236c1fdb281be93c302e1e6e&alpn=h2&fp=chrome&type=xhttp&sni=office.net&mode=auto&path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.JJ1WhvZSTgPblFIAsvp9dC1t0xUK7xY_x1-ipkU7dnI&extra=%7B%22xPaddingBytes%22%3A%2232-256%22%2C%22scMaxEachPostBytes%22%3A32768%2C%22scMinPostsIntervalMs%22%3A5%2C%22scMaxBufferedPosts%22%3A30%7D&insecure=0&host=edward.global.ssl.fastly.net&allowInsecure=0#%F0%9F%87%B8%F0%9F%87%AA%20CDN*F%C2%B2%40MeLoVPN_configLocation:***🇩🇪***vless://b749554e-a203-a634-a741-014125f43597@vpnosiris-id-2.avngshop.ir:443?vcn=office.net&pcs=cd6e838b9bfe31cab8b3d5c858b0d6223fe84ece236c1fdb281be93c302e1e6e&alpn=h2&fp=chrome&type=xhttp&sni=office.net&mode=auto&path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.JJ1WhvZSTgPblFIAsvp9dC1t0xUK7xY_x1-ipkU7dnI&extra=%7B%22xPaddingBytes%22%3A%2232-256%22%2C%22scMaxEachPostBytes%22%3A32768%2C%22scMinPostsIntervalMs%22%3A5%2C%22scMaxBufferedPosts%22%3A30%7D&insecure=0&host=ulvqimer.global.ssl.fastly.net&allowInsecure=0#%F0%9F%87%A9%F0%9F%87%AA%20CDN*F%40MeLoVPN_config`
  اینجا کانفیگامونو با هم به اشتراک بذاریم
 [https://t.me/chatnakonvaslsho](https://t.me/chatnakonvaslsho)
-
----
-
-### 🕒 2026-12-21 22:30:00 UTC
-> ↪️ **Forwarded**
-
-هنوز پست قبلی سرد نشده، نسخه v0.5.0 هم اومد بیرون 
-***😂***
-البته پروژه سبکیه سر همون آپدیت دادنش سخت نیست.
-تغییرات جدید تو این نسخه:
-***1️⃣***
- تشخیص خودکار و اسکن پروژه:
-packmux init --auto
-پوشه پروژه رو اسکن می‌کنه و استک‌های
-Go / Rust / Python / Node / Bash
-رو تشخیص می‌ده. وابستگی‌های پایتون هم خودکار به پکیج‌های بومی آلپاین مپ می‌شن.
-قبل از بیلد هم با شماره خط بهتون می‌گه اگه جایی تو کد مسیرهای
-/sdcard
-یا Termux یا raw ping هاردکد شده باشه تا رو گوشی بدون روت به خطا نخورید.
-***2️⃣***
- بیلد مستقیم روی GitHub Actions:
-دیگه لازم نیست Java و apktool رو سیستم خودتون نصب کنید. کافیه تو workflow ریپوتون اینو بذارید تا خود گیت‌هاب APK رو بیلد کنه:
-uses: arshiacomplus/packmux@v0.5.0
-***3️⃣***
- امضا و Keystore رسمی:
-با دستور زیر یه keystore استاندارد می‌سازه و خروجی Base64 آماده برای GitHub Secrets تحویل می‌ده:
-packmux keygen --print-ci
-تو CI هم از طریق
-PACKMUX_KEYSTORE_B64
-و
-PACKMUX_KEYSTORE_PASS
-امضا می‌کنه تا کاربرا بتونن نسخه‌های بعدی رو مستقیم روی قبلی نصب کنن و محیط Alpine نپره.
-***4️⃣***
- Retry و میرور دلخواه برای Alpine:
-اگه تو بوت اول اینترنت قطع شه، خودکار Retry می‌زنه و فایل نیمه‌کاره رو پاک می‌کنه که با باز کردن مجدد اپ تمیز ادامه بده. میرور دلخواه هم با فیلد زیر قابل تنظیمه:
-runtime.alpine.mirror
-***5️⃣***
- ساپورت ادیتورها و ایجنت‌های AI:
-اضافه شدن JSON Schema برای Autocomplete تو VS Code و Neovim، فایل
-llms.txt
-، Agent Skill آماده و خروجی
---json
-برای init و doctor. کل پروژه هم همچنان بدون هیچ وابستگی اضافه‌ای تو Go نوشته شده.
-///
-مسیر پک کردن یه اپ از صفر تا نصب روی گوشی:
-***1️⃣***
- نصب یا آپدیت و چک کردن پیش‌نیازها:
-curl -fsSL [https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh](https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh) | sh
-packmux doctor
-***2️⃣***
- ساخت خودکار کانفیگ داخل پوشه پروژه:
-cd /path/to/your-project
-packmux init --auto
-اگه فقط می‌خواید پیش‌نمایش و هشدارها رو ببینید، فلگ زیر رو اضافه کنید:
---dry-run
-***3️⃣***
- چک کردن هشدارها و آماده‌سازی:
-• حالت bundled برای Go و Rust: اگه باینری arm64 آماده نیست، همون دستور کراس‌کامپایلی که زیر Next steps چاپ شده رو بزنید.
-• حالت alpine برای Python و Node و Bash: اگه روی مسیری مثل
-/storage/emulated/0
-هشدار داد، عوضش کنید به:
-./ یا $HOME
-***4️⃣***
- بیلد کردن APK امضاشده:
-packmux build
-***5️⃣***
- نصب روی گوشی:
-adb install -r <app.id>.apk
-حالت bundled همون لحظه و آفلاین باز می‌شه. حالت alpine فقط بار اول آلپاین و پکیج‌ها رو بوت‌استرپ می‌کنه و از دفعه دوم مستقیم بالا میاد.
-لینک ریلیز v0.5.0:
-[https://github.com/arshiacomplus/packmux/releases/tag/v0.5.0](https://github.com/arshiacomplus/packmux/releases/tag/v0.5.0)
-[@acplus_channel](https://t.me/acplus_channel)
-[@arshiacomplus](https://t.me/arshiacomplus)
-
----
-
-### 🕒 2026-12-21 19:53:02 UTC
-> ↪️ **Forwarded**
-
-خب مطمعنم تا حالا همه اسکریپت نویس یا ابزار(tool) نویس های عزیز یه  ابزار ترمینالی (CLI/TUI)با Go، Python یا node و... نوشته ان و تهش که میخواستن بدن دست کاربر اندروید، بعدش مجبور بشن بگن که:« اول termux رو از F-droid بریز، بعد pkg update بزن، بعد ازن دستور curl رو پیست کن ...»
-***👨‍🦯***
-برای حل همین دردسر و مسخره بازی، packmux رو نوشتم.
-و  packmux  یه ابزار خط فرمان (نوشته شده با Golang و فقط با یه دپندنسی) هست که بدون نیاز به گردل یا اندروید استودیو، پروژه CLI/TUI شما رو ظرف چند ثانیه(بسته به پروژه و دولوپر 
-***😂***
-) تبدیل به یک فایل apk  مستقل میکنه.
-دو روش اجرا داره:
-حالت bundled: برای باینری‌های استاتیک (Go/rust/c) بدون نیاز به اینترنت خروجی کمتر از ۲ مگ( بسته به پروژه)
-Target Sdk : 33
-حالت alpine: برای پروژه های python/node/bash با proot پچ‌شده، تو اولین اجرا Alpine linux رو بوت استرپ می‌کنه و پکیج های بدون نیاز به روت یا ترموکس بالا میاره.
-رو گوشی آندروید ۱۳ خودمم تست شده:
-اسکریپت قدیمی 
-[warpscanner ](http://GitHub.com/arshiacomplus/Warpscanner)
-(python   + icmplib + cryptography 
-***☠️***
- +  rich)
- رو فقط با یه فایل packmux.yaml و تغییر یک مسیر خروجی، تبدیل کردم به یک apk با حجم کمتر از 862 کیلوبایت؛ روی گوشی نصب شد، 72 پکیج الپاین رو خودش گرفت و اوکی بود.
-سه دستور تر تمیز و دولوپر فرندلی داریم:
-curl -fsSL https://raw.githubusercontent.com/arshiacomplus/packmux/main/install.sh | sh
-packmux init
-packmux build
-اگه مشکلی تو استفاده داشتید خیلی تمیز و شیک بدید به ai براتون پکش کنه پکیج ام خیلی سبکه دو سوته حله به ریپو skill.Md و 
-[agents.MD](http://agents.MD/)
- و فایل های مورد نیاز ai ها ام اد میکنم خواستید از اون برای پک کردن استفاده کنید 
-خیلی راحت متوجه بشن و درگیر نشید الکی
-سورس و دمو و ریلیز ها(v0.3.0):
-[GitHub.com/arshiacomplus/packmux](http://GitHub.com/arshiacomplus/packmux)
-پ.ن: اگه روی دستگاه دیگه ام( مخصوصا اندروید ۱۴ و ۱۵) تست کردید یا ایده ای داشتید بگید، خوشحال میشم یه فیدبیکی چیزی بهم بدید
-***❤️***
-﻿
-[@acplus_channel](https://t.me/acplus_channel)
-[@arshiacomplus](https://t.me/arshiacomplus)
 
 ---
 
