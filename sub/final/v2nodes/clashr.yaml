@@ -5,102 +5,95 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: 152.175.12.244:55619, server: 152.175.12.244, port: 55619, type: trojan, password: 02bc16fa-86f3-4f12-8d83-132264bfd20d, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 152.175.12.244:55619 2, server: 152.175.12.244, port: 55619, type: trojan, password: 9f179b1c-efeb-4b25-8a60-c8f7d777c8f6, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 84.20.4.84:19999, server: 84.20.4.84, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
   - {name: sclass-c2.catcat321.com:20003, server: sclass-c2.catcat321.com, port: 20003, type: trojan, password: ca71cf46-cebd-42f1-8c1f-42f60dac6246, sni: hk.catxstar.com, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 152.175.12.244:55619 3, server: 152.175.12.244, port: 55619, type: trojan, password: e2f2d48f-de70-4854-a877-61accde2ede8, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 152.175.12.244:55619 4, server: 152.175.12.244, port: 55619, type: trojan, password: e9e6f86b-d4fe-4f3a-9d4a-d2cf7e0febc1, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 152.175.12.244:55619, server: 152.175.12.244, port: 55619, type: trojan, password: e9e6f86b-d4fe-4f3a-9d4a-d2cf7e0febc1, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
   - {name: daa92e0e9a3f276b529e6a07.excloud.fun:25012, server: daa92e0e9a3f276b529e6a07.excloud.fun, port: 25012, type: vless, tls: true, packet-encoding: xudp, uuid: 3736a333-65ab-4d59-a7c8-6f2023b4c930, servername: daa92e0e9a3f276b529e6a07.excloud.fun, alpn: [h2], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: grpc}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 189.74.118.19:443, server: 189.74.118.19, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 7b874035-5cb5-4942-9998-5789ff17462e, servername: api.visteno.site, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: r7Kp4mN9tQ2v}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 170.62.194.102:443, server: 170.62.194.102, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: e9a26cdb-9557-4575-971b-49ce16f905ac, servername: anytype.io, host: anytype.io, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A, short-id: eb3f70d5c2adb308}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "[openproxylist.com] vmess-IT", server: 185.164.175.114, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: 6eceedt.tr2.safetunn.shop:443, server: 6eceedt.tr2.safetunn.shop, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 45e66283-51ea-4184-8104-bef27b73b989, servername: 6eceedt.tr2.safetunn.shop, host: 6eceedt.tr2.safetunn.shop, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY, short-id: 35743ad235e9b7aa}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "🇳🇱 [openproxylist.com] vmess-NL", server: 217.217.212.51, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: "🇺🇸 [openproxylist.com] vmess-US", server: 172.111.38.232, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: "🇺🇸 [openproxylist.com] vmess-US 2", server: 38.68.134.232, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -128,15 +121,14 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - 152.175.12.244:55619
-      - 152.175.12.244:55619 2
+      - 84.20.4.84:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619 3
-      - 152.175.12.244:55619 4
+      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
-      - 189.74.118.19:443
-      - 170.62.194.102:443
-      - "[openproxylist.com] vmess-IT"
+      - 6eceedt.tr2.safetunn.shop:443
+      - 🇳🇱 [openproxylist.com] vmess-NL
+      - 🇺🇸 [openproxylist.com] vmess-US
+      - 🇺🇸 [openproxylist.com] vmess-US 2
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
