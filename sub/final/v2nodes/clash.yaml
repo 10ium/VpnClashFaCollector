@@ -465,14 +465,19 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
+  - {name: 13.140.198.99:7341, server: 13.140.198.99, port: 7341, type: ss, cipher: chacha20-ietf-poly1305, password: xncV7u7I9d4RH22tGv_cisjitXez8003, udp: true, tfo: false}
   - {name: 84.20.4.84:19999, server: 84.20.4.84, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: 95.177.109.35:19999, server: 95.177.109.35, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
   - {name: sclass-c2.catcat321.com:20003, server: sclass-c2.catcat321.com, port: 20003, type: trojan, password: ca71cf46-cebd-42f1-8c1f-42f60dac6246, sni: hk.catxstar.com, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: 152.175.12.244:55619, server: 152.175.12.244, port: 55619, type: trojan, password: e9e6f86b-d4fe-4f3a-9d4a-d2cf7e0febc1, sni: www.biliimg.com, skip-cert-verify: false, udp: true, tfo: false}
   - {name: daa92e0e9a3f276b529e6a07.excloud.fun:25012, server: daa92e0e9a3f276b529e6a07.excloud.fun, port: 25012, type: vless, tls: true, packet-encoding: xudp, uuid: 3736a333-65ab-4d59-a7c8-6f2023b4c930, servername: daa92e0e9a3f276b529e6a07.excloud.fun, alpn: [h2], network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: grpc}, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 6eceedt.tr2.safetunn.shop:443, server: 6eceedt.tr2.safetunn.shop, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 45e66283-51ea-4184-8104-bef27b73b989, servername: 6eceedt.tr2.safetunn.shop, host: 6eceedt.tr2.safetunn.shop, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY, short-id: 35743ad235e9b7aa}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 45.43.206.79:52014, server: 45.43.206.79, port: 52014, type: vless, tls: true, packet-encoding: xudp, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, servername: cloudflare.com, host: cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: d4b7e8c1a9f2b3e5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "🇪🇸 [openproxylist.com] vmess-ES", server: 151.247.78.35, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
   - {name: "🇳🇱 [openproxylist.com] vmess-NL", server: 217.217.212.51, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
   - {name: "🇺🇸 [openproxylist.com] vmess-US", server: 172.111.38.232, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
-  - {name: "🇺🇸 [openproxylist.com] vmess-US 2", server: 38.68.134.232, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: "🇺🇸 [openproxylist.com] vmess-US 2", server: 188.208.48.8, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: "🇺🇸 [openproxylist.com] vmess-US 3", server: 38.68.134.232, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: "🇺🇸 [openproxylist.com] vmess-US 4", server: 68.67.199.44, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -489,42 +494,57 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
+      - 13.140.198.99:7341
       - 84.20.4.84:19999
+      - 95.177.109.35:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
       - 6eceedt.tr2.safetunn.shop:443
+      - 45.43.206.79:52014
+      - 🇪🇸 [openproxylist.com] vmess-ES
       - 🇳🇱 [openproxylist.com] vmess-NL
       - 🇺🇸 [openproxylist.com] vmess-US
       - 🇺🇸 [openproxylist.com] vmess-US 2
+      - 🇺🇸 [openproxylist.com] vmess-US 3
+      - 🇺🇸 [openproxylist.com] vmess-US 4
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
+      - 13.140.198.99:7341
       - 84.20.4.84:19999
+      - 95.177.109.35:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
       - 6eceedt.tr2.safetunn.shop:443
+      - 45.43.206.79:52014
+      - 🇪🇸 [openproxylist.com] vmess-ES
       - 🇳🇱 [openproxylist.com] vmess-NL
       - 🇺🇸 [openproxylist.com] vmess-US
       - 🇺🇸 [openproxylist.com] vmess-US 2
+      - 🇺🇸 [openproxylist.com] vmess-US 3
+      - 🇺🇸 [openproxylist.com] vmess-US 4
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
+      - 13.140.198.99:7341
       - 84.20.4.84:19999
+      - 95.177.109.35:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
       - 6eceedt.tr2.safetunn.shop:443
+      - 45.43.206.79:52014
+      - 🇪🇸 [openproxylist.com] vmess-ES
       - 🇳🇱 [openproxylist.com] vmess-NL
       - 🇺🇸 [openproxylist.com] vmess-US
       - 🇺🇸 [openproxylist.com] vmess-US 2
+      - 🇺🇸 [openproxylist.com] vmess-US 3
+      - 🇺🇸 [openproxylist.com] vmess-US 4
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -540,42 +560,57 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - 13.140.198.99:7341
       - 84.20.4.84:19999
+      - 95.177.109.35:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
       - 6eceedt.tr2.safetunn.shop:443
+      - 45.43.206.79:52014
+      - 🇪🇸 [openproxylist.com] vmess-ES
       - 🇳🇱 [openproxylist.com] vmess-NL
       - 🇺🇸 [openproxylist.com] vmess-US
       - 🇺🇸 [openproxylist.com] vmess-US 2
+      - 🇺🇸 [openproxylist.com] vmess-US 3
+      - 🇺🇸 [openproxylist.com] vmess-US 4
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - 13.140.198.99:7341
       - 84.20.4.84:19999
+      - 95.177.109.35:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
       - 6eceedt.tr2.safetunn.shop:443
+      - 45.43.206.79:52014
+      - 🇪🇸 [openproxylist.com] vmess-ES
       - 🇳🇱 [openproxylist.com] vmess-NL
       - 🇺🇸 [openproxylist.com] vmess-US
       - 🇺🇸 [openproxylist.com] vmess-US 2
+      - 🇺🇸 [openproxylist.com] vmess-US 3
+      - 🇺🇸 [openproxylist.com] vmess-US 4
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
+      - 13.140.198.99:7341
       - 84.20.4.84:19999
+      - 95.177.109.35:19999
       - sclass-c2.catcat321.com:20003
-      - 152.175.12.244:55619
       - daa92e0e9a3f276b529e6a07.excloud.fun:25012
       - 6eceedt.tr2.safetunn.shop:443
+      - 45.43.206.79:52014
+      - 🇪🇸 [openproxylist.com] vmess-ES
       - 🇳🇱 [openproxylist.com] vmess-NL
       - 🇺🇸 [openproxylist.com] vmess-US
       - 🇺🇸 [openproxylist.com] vmess-US 2
+      - 🇺🇸 [openproxylist.com] vmess-US 3
+      - 🇺🇸 [openproxylist.com] vmess-US 4
   - name: دانلود منیجر 📥
     type: select
     proxies:
