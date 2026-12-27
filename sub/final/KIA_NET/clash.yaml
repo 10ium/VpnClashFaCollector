@@ -465,7 +465,7 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: net_meli✅️🇮🇷, server: melipars.netbazshop.ir, port: 54405, type: vless, tls: true, packet-encoding: xudp, uuid: 04cb4bd0-fc75-4fdc-9d76-d2f34bb59d5c, host: melipars.netbazshop.ir, path: /, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: salim, server: helixgaming.ir, port: 80, type: vless, tls: true, packet-encoding: xudp, uuid: 15080085-ffb4-474e-91b2-b09e6f702939, network: ws, ws-opts: {path: /, headers: {Host: play.google.com}}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -482,21 +482,21 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - net_meli✅️🇮🇷
+      - salim
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - net_meli✅️🇮🇷
+      - salim
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - net_meli✅️🇮🇷
+      - salim
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -512,21 +512,21 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - net_meli✅️🇮🇷
+      - salim
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - net_meli✅️🇮🇷
+      - salim
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - net_meli✅️🇮🇷
+      - salim
   - name: دانلود منیجر 📥
     type: select
     proxies:
