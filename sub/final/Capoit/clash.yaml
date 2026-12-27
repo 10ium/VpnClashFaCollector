@@ -465,9 +465,10 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: "@Capoit`", server: 51.158.206.34, port: 23576, type: vless, tls: true, packet-encoding: xudp, uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5, servername: fuck.rkn, host: fuck.rkn, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 2", server: static1.berluno.ir, port: 1155, type: vless, tls: true, packet-encoding: xudp, uuid: d6f39fbd-5815-4632-a406-f8240e57996f, servername: tgju.org, host: tgju.org, path: /, reality-opts: {public-key: Tqaj1t2O6IgtkpPSv864aEteMBYI8soPDCYsaJ93BRE, short-id: 6ab3373ea7da156f}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@Capoit` 3", server: dl.tak2.uploadeliasiran03.ir, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: e0d32158-891e-41b0-9320-42ef9d51092d, servername: play.google.com, host: play.google.com, path: /, reality-opts: {public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ, short-id: 39b301abbc615e74}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit`", server: static1.berluno.ir, port: 1155, type: vless, tls: true, packet-encoding: xudp, uuid: d6f39fbd-5815-4632-a406-f8240e57996f, servername: tgju.org, host: tgju.org, path: /, reality-opts: {public-key: Tqaj1t2O6IgtkpPSv864aEteMBYI8soPDCYsaJ93BRE, short-id: 6ab3373ea7da156f}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 2", server: dl.tak2.uploadeliasiran03.ir, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: e0d32158-891e-41b0-9320-42ef9d51092d, servername: play.google.com, host: play.google.com, path: /, reality-opts: {public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ, short-id: 39b301abbc615e74}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 3", server: tr.parsclad.ir, port: 37447, type: vless, tls: true, packet-encoding: xudp, uuid: fd3a4d9f-7046-4b20-9f58-11ff455e11df, servername: blogs.nvidia.co.jp, host: blogs.nvidia.co.jp, path: /, reality-opts: {public-key: lTpDCNC2RYBlKblFo9h5Dbbz7FSIJMLmbnVOFCbdlBk, short-id: f4556a56e9fc86}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@Capoit` 4", server: tr.parsclad.ir, port: 57362, type: vless, tls: true, packet-encoding: xudp, uuid: fd3a4d9f-7046-4b20-9f58-11ff455e11df, servername: www.cloudflare.com, host: www.cloudflare.com, path: /, reality-opts: {public-key: ZB8dPnYX8VwMsqp__WdDA_-6rpqzje62Jx7SSfQ2X3s, short-id: 69a619}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -487,6 +488,7 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
@@ -496,6 +498,7 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
@@ -505,6 +508,7 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -523,6 +527,7 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
@@ -532,6 +537,7 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
@@ -541,6 +547,7 @@ proxy-groups:
       - "@Capoit`"
       - "@Capoit` 2"
       - "@Capoit` 3"
+      - "@Capoit` 4"
   - name: دانلود منیجر 📥
     type: select
     proxies:
