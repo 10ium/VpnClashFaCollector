@@ -5,12 +5,12 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: "@vpnbaz ⭐", server: 149.40.57.135, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@vpnbaz ☂️", server: 79.127.184.75, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@vpnbaz 🌊", server: 179.253.160.51, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 5cddd303-5908-4838-b90f-edc5044ff969, servername: nl20.zelviroi.org, host: nl20.zelviroi.org, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE, short-id: d81829213f791f06}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz 🍋‍🟩", server: 149.40.57.135, port: 52014, type: vless, tls: true, packet-encoding: xudp, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, servername: cloudflare.com, host: cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: d4b7e8c1a9f2b3e5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz 🛸", server: 103.162.14.250, port: 25272, type: vless, tls: true, packet-encoding: xudp, uuid: f592a058-bfb6-447e-b849-fd169b65b301, servername: www.cloudflare.com, host: www.cloudflare.com, path: /, reality-opts: {public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU, short-id: f3a10622fe}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@vpnbaz 🍭", server: 57.131.151.126, port: 4443, type: vmess, uuid: 34542a7b-a4a1-424b-a201-f1a442ebb903, alterId: 0, cipher: auto, tls: false, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz ⭐", server: 152.53.1.57, port: 8388, type: ss, cipher: chacha20-ietf-poly1305, password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx, udp: true, tfo: false}
+  - {name: "@vpnbaz 🛸", server: 193.29.139.212, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: QCXDxuDlTTMD7jtgHUjIoj, udp: true, tfo: false}
+  - {name: "@vpnbaz ☂️", server: 179.253.160.51, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 5cddd303-5908-4838-b90f-edc5044ff969, servername: nl20.zelviroi.org, host: nl20.zelviroi.org, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE, short-id: d81829213f791f06}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz 🍋‍🟩", server: 179.253.160.51, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 5cddd303-5908-4838-b90f-edc5044ff969, servername: nl20.zelviroi.org, host: nl20.zelviroi.org, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE, short-id: d81829213f791f06}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz 🌊", server: 48.102.167.68, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 9f6cb107-93db-4b1a-baf8-8b557d9f0921, servername: www.asus.com, host: www.asus.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8, short-id: b79e34c67850ba15}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@vpnbaz 🍭", server: uk.vpn.guardxvpn.com, port: 22000, type: vmess, uuid: 03a95d4a-94bc-4b8f-ae7f-8bd1909d5e7f, alterId: 0, cipher: auto, tls: false, skip-cert-verify: false, network: ws, ws-opts: {path: /vynox-uk-vmess-76d7de1b, headers: {Host: uk.vpn.guardxvpn.com}}, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
@@ -18,10 +18,10 @@ proxy-groups:
       - ♻️ 自动选择
       - DIRECT
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: ♻️ 自动选择
     type: url-test
@@ -30,10 +30,10 @@ proxy-groups:
     tolerance: 50
     proxies:
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: 🌍 国外媒体
     type: select
@@ -42,10 +42,10 @@ proxy-groups:
       - ♻️ 自动选择
       - 🎯 全球直连
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: 📲 电报信息
     type: select
@@ -53,10 +53,10 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: Ⓜ️ 微软服务
     type: select
@@ -64,10 +64,10 @@ proxy-groups:
       - 🎯 全球直连
       - 🚀 节点选择
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: 🍎 苹果服务
     type: select
@@ -75,10 +75,10 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
   - name: 🎯 全球直连
     type: select
@@ -108,10 +108,10 @@ proxy-groups:
       - 🎯 全球直连
       - ♻️ 自动选择
       - "@vpnbaz ⭐"
-      - "@vpnbaz ☂️"
-      - "@vpnbaz 🌊"
-      - "@vpnbaz 🍋‍🟩"
       - "@vpnbaz 🛸"
+      - "@vpnbaz ☂️"
+      - "@vpnbaz 🍋‍🟩"
+      - "@vpnbaz 🌊"
       - "@vpnbaz 🍭"
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
