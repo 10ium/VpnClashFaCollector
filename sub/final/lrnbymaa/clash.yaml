@@ -465,9 +465,11 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: lrnbymaa, server: 198.244.202.215, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: lrnbymaa 2, server: 79.127.184.76, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: "@lrnbymaa", server: 87.86.210.15, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
+  - {name: lrnbymaa, server: 82.38.31.46, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: oZIoA69Q8yhcQV8ka3Pa3A, udp: true, tfo: false}
+  - {name: lrnbymaa 2, server: 57.128.184.79, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: lrnbymaa 3, server: 158.173.199.16, port: 52014, type: vless, tls: true, packet-encoding: xudp, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, servername: cloudflare.com, host: cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: d4b7e8c1a9f2b3e5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: lrnbymaa 4, server: 80.174.120.16, port: 52014, type: vless, tls: true, packet-encoding: xudp, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, servername: cloudflare.com, host: cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: d4b7e8c1a9f2b3e5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@lrnbymaa", server: 186.241.190.8, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -486,6 +488,8 @@ proxy-groups:
     proxies:
       - lrnbymaa
       - lrnbymaa 2
+      - lrnbymaa 3
+      - lrnbymaa 4
       - "@lrnbymaa"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
@@ -495,6 +499,8 @@ proxy-groups:
     proxies:
       - lrnbymaa
       - lrnbymaa 2
+      - lrnbymaa 3
+      - lrnbymaa 4
       - "@lrnbymaa"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
@@ -504,6 +510,8 @@ proxy-groups:
     proxies:
       - lrnbymaa
       - lrnbymaa 2
+      - lrnbymaa 3
+      - lrnbymaa 4
       - "@lrnbymaa"
   - name: اتصال پایدار 🔗
     type: url-test
@@ -522,6 +530,8 @@ proxy-groups:
     proxies:
       - lrnbymaa
       - lrnbymaa 2
+      - lrnbymaa 3
+      - lrnbymaa 4
       - "@lrnbymaa"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
@@ -531,6 +541,8 @@ proxy-groups:
     proxies:
       - lrnbymaa
       - lrnbymaa 2
+      - lrnbymaa 3
+      - lrnbymaa 4
       - "@lrnbymaa"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
@@ -540,6 +552,8 @@ proxy-groups:
     proxies:
       - lrnbymaa
       - lrnbymaa 2
+      - lrnbymaa 3
+      - lrnbymaa 4
       - "@lrnbymaa"
   - name: دانلود منیجر 📥
     type: select

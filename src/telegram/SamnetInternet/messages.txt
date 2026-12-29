@@ -1,5 +1,57 @@
 # آرشیو کانال: @SamnetInternet
-بروزرسانی: 2026-12-29 05:14:50 UTC
+بروزرسانی: 2026-12-29 17:47:12 UTC
+
+### 🕒 2026-12-29 13:48:13 UTC
+***🛠***
+ پنج تا از پروژه‌ها آپدیت شدن
+دوستان عزیز، اگه یکی از این‌ها رو سرورتون دارید، آپدیتش کنید. کلی باگ رفع شده:
+***1️⃣***
+ paqctl v1.1.1
+مشکل نصفه موندن دانلودها حل شد.
+***⚠️***
+ سرور و همه کلاینت‌ها رو با هم آپدیت کنید، نسخه‌های مختلف paqet به هم وصل نمی‌شن. روی سرور و کلاینت لینوکس:
+curl -fsSL 
+[https://raw.githubusercontent.com/SamNet-dev/paqctl/main/paqctl.sh](https://raw.githubusercontent.com/SamNet-dev/paqctl/main/paqctl.sh)
+ | sudo bash -s -- --update-components
+sudo paqctl restart
+sudo paqctl update
+ویندوز: فایل ZIP رو دوباره دانلود کنید، بعد گزینه 8 (paqet) یا 2 (GFK). کلاینت جدید هنوز روی ویندوز واقعی تست نشده، مشکلی دیدید بگید.
+***2️⃣***
+ dnstm-setup v1.5.0
+تانل‌های SOCKS با dnstm 0.8 به بعد کار نمی‌کردن، درست شد. تانل‌ها، کلیدها و لاگین‌هاتون همون می‌مونن.
+curl -fsSL -o 
+[dnstm-setup.sh](http://dnstm-setup.sh/)
+ 
+[https://raw.githubusercontent.com/SamNet-dev/dnstm-setup/master/dnstm-setup.sh](https://raw.githubusercontent.com/SamNet-dev/dnstm-setup/master/dnstm-setup.sh)
+sudo bash 
+[dnstm-setup.sh](http://dnstm-setup.sh/)
+ --update
+***3️⃣***
+ Torware v1.2
+پل جدید WebTunnel اومد: شبیه یه سایت HTTPS معمولیه و خیلی وقت‌ها جایی که obfs4 بسته‌ست کار می‌کنه. (دامنه، پورت 80 و 443 و سرور x86_64 می‌خواد.)
+این رو بزنید و Update Torware رو انتخاب کنید:
+curl -sL 
+[https://raw.githubusercontent.com/SamNet-dev/torware/main/torware.sh](https://raw.githubusercontent.com/SamNet-dev/torware/main/torware.sh)
+ | sudo bash
+***4️⃣***
+ SamNet-WG v1.1 (مدیریت WireGuard)
+قبلاً حذف یه کاربر ممکن بود چند تای دیگه رو هم از کانفیگ بندازه! درست شد و آپدیت برشون می‌گردونه. سقف حجم ماهانه و بکاپ روزانه هم اضافه شد.
+اول بکاپ بگیرید. وسط کار پرسید کانتینرها دوباره ساخته بشن، بگید yes
+روی Alpine دیگه کار نمی‌کنه.
+sudo samnet --update
+***5️⃣***
+ Fortify v1.0 (امن کردن سرور)
+قسمت‌های حساسش از اول نوشته شده و حالا اگه تغییری بخواد شما رو از SSH بندازه بیرون، خودش برش می‌گردونه.
+bash <(curl -fsSL 
+[https://raw.githubusercontent.com/SamNet-dev/fortify/main/install.sh](https://raw.githubusercontent.com/SamNet-dev/fortify/main/install.sh)
+)
+همه پروژه‌ها، با توضیح کامل هر نسخه:
+[https://github.com/SamNet-dev](https://github.com/SamNet-dev)
+***🆔***
+ 
+[@SamnetInternet](https://t.me/SamnetInternet)
+
+---
 
 ### 🕒 2026-12-28 19:46:30 UTC
 اگه دستگاه‌های شبکه گروه تلگرام داشتن 
@@ -8,61 +60,6 @@
 ***🥲***
  سعی کنیم تو زندگی سوییچ نباشیم و قدر خودمون رو بدونیم 
 ***😪***
-[https://packetspan.com/fa](https://packetspan.com/fa)
-
----
-
-### 🕒 2026-12-28 13:31:48 UTC
-***🚀***
- نسخه جدید MTProxyMax v1.5.1-LTS اومد
-دوستان عزیز، این یکی رو حتماً آپدیت کنید. کل اسکریپت از اول بازبینی شده: کلی باگ رفع شده و امنیتش هم محکم‌تر شده. لینک‌های قبلی کاربرهاتون هم کار می‌کنه.
-***✨***
- چیزهای جدید:
-از ایران به سرورتون می‌رسن یا نه؟
-دستور mtproxymax reach از سرورهای تست داخل ایران (و روسیه) چک می‌کنه پورت شما بازه، احتمالاً فیلتره یا کلاً بسته‌ست. می‌تونه هر وقت وضعیت عوض شد هم خبرتون کنه. (با اجازه خودتون آدرس پروکسی رو به 
-[check-host.net](http://check-host.net/)
- می‌فرسته. باز بودن پورت هم صد در صد یعنی تلگرام وصله نیست.)
-***📊***
- مصرف روزانه هر کاربر، تا ۹۰ روز
-mtproxymax traffic daily
-***🗣***
- پورتال و ربات برای مشتری، فارسی شد
-هر کی گوشی یا مرورگرش فارسی باشه، خودش فارسی می‌بینه.
-***⏰***
- یادآوری قبل از تموم شدن حجم یا زمان (خاموشه، خودتون روشنش کنید)
-mtproxymax remind on
-***🖥***
- نمودار مصرف، ووچر و بکاپ تو پنل وب
-***⬆️***
- آپدیت:
-***1️⃣***
- اول بکاپ بگیرید و یه جای دیگه هم نگهش دارید:
-mtproxymax backup
-***2️⃣***
- mtproxymax update
-***3️⃣***
- mtproxymax restart
-(چند ثانیه قطع می‌شه. اگه رو v1.4.2 هستید، update رو دو بار بزنید.)
-***⚠️***
- حواستون باشه: از این نسخه، سقف حجم و تاریخ انقضا بدون ربات تلگرام هم هر ۵ دقیقه چک می‌شه. یعنی کاربری که از حجمش رد شده، همون اول خاموش می‌شه.
-قبل از آپدیت، بخش Read this first رو یه نگاه بندازید:
-[https://github.com/SamNet-dev/MTProxyMax/releases/tag/v1.5.1-LTS](https://github.com/SamNet-dev/MTProxyMax/releases/tag/v1.5.1-LTS)
-آپدیت کردید؟ بگید از کدوم نسخه اومدید و مشکلی بود یا نه 
-***👇***
-***🆔***
- 
-[@SamnetInternet](https://t.me/SamnetInternet)
-
----
-
-### 🕒 2026-12-28 06:09:57 UTC
-اگه فیلترشکن‌ها گروه تلگرام داشتن 
-***🥲***
- هر کدوم یه جور از دست DPI در می‌ره: یکی خودش رو معرفی می‌کنه، یکی می‌گه کیک می‌فروشم. الان کدومش برای شما وصله؟
-داستان هر روز نت 
-***💔***
- اون dnstt آخرش منو کشت 
-برای آموزش شبکه میتونین برین: 
 [https://packetspan.com/fa](https://packetspan.com/fa)
 
 ---

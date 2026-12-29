@@ -465,7 +465,8 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 🇩🇪 Germany (VLESS)`, server: 94.237.100.66, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 856ddc7d-8d08-47d8-8a6b-eb7693653fc8, servername: www.ormilabs.com, host: www.ormilabs.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 9Ibwd-bQncO3Me_cbkSdttcSLOJW16MBGYGx2VHUlwI, short-id: ad429430}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇫🇮 Finland Fast 🇫🇮`, server: 172.65.114.8, port: 25565, type: vless, tls: true, packet-encoding: xudp, uuid: 2cdc7f27-0bd5-4ed8-9a77-02dcf74417af, host: play.wynncraft.com, path: /, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇳🇱 Netherlands Fast 🇳🇱`, server: 172.65.126.90, port: 22, type: vless, tls: true, packet-encoding: xudp, uuid: 2cdc7f27-0bd5-4ed8-9a77-02dcf74417af, host: play.wynncraft.com, path: /, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -482,21 +483,24 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - 🇩🇪 Germany (VLESS)`
+      - 🇫🇮 Finland Fast 🇫🇮`
+      - 🇳🇱 Netherlands Fast 🇳🇱`
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - 🇩🇪 Germany (VLESS)`
+      - 🇫🇮 Finland Fast 🇫🇮`
+      - 🇳🇱 Netherlands Fast 🇳🇱`
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - 🇩🇪 Germany (VLESS)`
+      - 🇫🇮 Finland Fast 🇫🇮`
+      - 🇳🇱 Netherlands Fast 🇳🇱`
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -512,21 +516,24 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 🇩🇪 Germany (VLESS)`
+      - 🇫🇮 Finland Fast 🇫🇮`
+      - 🇳🇱 Netherlands Fast 🇳🇱`
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 🇩🇪 Germany (VLESS)`
+      - 🇫🇮 Finland Fast 🇫🇮`
+      - 🇳🇱 Netherlands Fast 🇳🇱`
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 🇩🇪 Germany (VLESS)`
+      - 🇫🇮 Finland Fast 🇫🇮`
+      - 🇳🇱 Netherlands Fast 🇳🇱`
   - name: دانلود منیجر 📥
     type: select
     proxies:

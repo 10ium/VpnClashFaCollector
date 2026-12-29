@@ -465,16 +465,11 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: dc.goharirad.sbs:55315, server: dc.goharirad.sbs, port: 55315, type: ss, cipher: 2022-blake3-aes-256-gcm, password: 2Pq22x4kCwMqUDdYttru2GF2fAO4Rq6BQZcFTl4Fa+4=:CMBMnSP+DiD1uWnX5YetmRLXHuwz5p0vJ5iZTEOjnZM=, udp: true, tfo: false}
   - {name: 185.184.128.1:22, server: 185.184.128.1, port: 22, type: ss, cipher: chacha20-ietf-poly1305, password: YxcLKKJQXxQYojaF, udp: true, tfo: false}
-  - {name: 188.130.154.46.nip.io:7341, server: 188.130.154.46.nip.io, port: 7341, type: ss, cipher: chacha20-ietf-poly1305, password: lDN3-HvU52AWpjQj0Di21PUQO2CA5C2_, udp: true, tfo: false}
   - {name: 149.7.16.241:19999, server: 149.7.16.241, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
   - {name: 38.109.228.149:19999, server: 38.109.228.149, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 178.83.209.97:52014, server: 178.83.209.97, port: 52014, type: vless, tls: true, packet-encoding: xudp, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, servername: cloudflare.com, host: cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: d4b7e8c1a9f2b3e5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "[openproxylist.com] vmess-CH", server: 178.83.209.69, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
-  - {name: "🇭🇰 [openproxylist.com] vmess-HK", server: 157.254.25.15, port: 11371, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
-  - {name: "🇷🇺 [openproxylist.com] vmess-RU", server: 136.176.124.8, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
-  - {name: "🇺🇸 [openproxylist.com] vmess-US", server: 173.232.186.35, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, skip-cert-verify: false, servername: xmfhlpy.com, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -491,48 +486,33 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - dc.goharirad.sbs:55315
       - 185.184.128.1:22
-      - 188.130.154.46.nip.io:7341
       - 149.7.16.241:19999
       - 38.109.228.149:19999
+      - 94.183.234.245:443
       - 178.83.209.97:52014
-      - "[openproxylist.com] vmess-CH"
-      - 🇭🇰 [openproxylist.com] vmess-HK
-      - 🇷🇺 [openproxylist.com] vmess-RU
-      - 🇺🇸 [openproxylist.com] vmess-US
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - dc.goharirad.sbs:55315
       - 185.184.128.1:22
-      - 188.130.154.46.nip.io:7341
       - 149.7.16.241:19999
       - 38.109.228.149:19999
+      - 94.183.234.245:443
       - 178.83.209.97:52014
-      - "[openproxylist.com] vmess-CH"
-      - 🇭🇰 [openproxylist.com] vmess-HK
-      - 🇷🇺 [openproxylist.com] vmess-RU
-      - 🇺🇸 [openproxylist.com] vmess-US
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - dc.goharirad.sbs:55315
       - 185.184.128.1:22
-      - 188.130.154.46.nip.io:7341
       - 149.7.16.241:19999
       - 38.109.228.149:19999
+      - 94.183.234.245:443
       - 178.83.209.97:52014
-      - "[openproxylist.com] vmess-CH"
-      - 🇭🇰 [openproxylist.com] vmess-HK
-      - 🇷🇺 [openproxylist.com] vmess-RU
-      - 🇺🇸 [openproxylist.com] vmess-US
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -548,48 +528,33 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - dc.goharirad.sbs:55315
       - 185.184.128.1:22
-      - 188.130.154.46.nip.io:7341
       - 149.7.16.241:19999
       - 38.109.228.149:19999
+      - 94.183.234.245:443
       - 178.83.209.97:52014
-      - "[openproxylist.com] vmess-CH"
-      - 🇭🇰 [openproxylist.com] vmess-HK
-      - 🇷🇺 [openproxylist.com] vmess-RU
-      - 🇺🇸 [openproxylist.com] vmess-US
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - dc.goharirad.sbs:55315
       - 185.184.128.1:22
-      - 188.130.154.46.nip.io:7341
       - 149.7.16.241:19999
       - 38.109.228.149:19999
+      - 94.183.234.245:443
       - 178.83.209.97:52014
-      - "[openproxylist.com] vmess-CH"
-      - 🇭🇰 [openproxylist.com] vmess-HK
-      - 🇷🇺 [openproxylist.com] vmess-RU
-      - 🇺🇸 [openproxylist.com] vmess-US
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - dc.goharirad.sbs:55315
       - 185.184.128.1:22
-      - 188.130.154.46.nip.io:7341
       - 149.7.16.241:19999
       - 38.109.228.149:19999
+      - 94.183.234.245:443
       - 178.83.209.97:52014
-      - "[openproxylist.com] vmess-CH"
-      - 🇭🇰 [openproxylist.com] vmess-HK
-      - 🇷🇺 [openproxylist.com] vmess-RU
-      - 🇺🇸 [openproxylist.com] vmess-US
   - name: دانلود منیجر 📥
     type: select
     proxies:
