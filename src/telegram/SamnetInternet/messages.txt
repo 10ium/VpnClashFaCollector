@@ -1,52 +1,41 @@
 # آرشیو کانال: @SamnetInternet
-بروزرسانی: 2026-12-30 01:07:14 UTC
+بروزرسانی: 2026-12-30 17:29:09 UTC
 
-### 🕒 2026-12-29 13:48:13 UTC
+### 🕒 2026-12-30 13:46:43 UTC
 ***🛠***
- پنج تا از پروژه‌ها آپدیت شدن
-دوستان عزیز، اگه یکی از این‌ها رو سرورتون دارید، آپدیتش کنید. کلی باگ رفع شده:
+ دو تا آپدیت مهم: HopGuard و cfray
+دوستان عزیز، اگه یکی از این دو تا رو دارید، این بار آپدیت رو عقب نندازید:
 ***1️⃣***
- paqctl v1.1.1
-مشکل نصفه موندن دانلودها حل شد.
+ HopGuard v1.1.0 (تانل بین دو سرور)
+زیر بار پایدارتر شده:
+***🔹***
+ با خراب شدن یه اتصال، دیگه همه رو نمی‌بره روی یه روش دیگه. اول چک می‌کنه بقیه هم مشکل دارن یا نه.
+***🔹***
+ تانل که پر بشه، خودش اتصال اضافه می‌کنه. قبلاً فکر می‌کرد خراب شده و روش اتصال رو عوض می‌کرد.
 ***⚠️***
- سرور و همه کلاینت‌ها رو با هم آپدیت کنید، نسخه‌های مختلف paqet به هم وصل نمی‌شن. روی سرور و کلاینت لینوکس:
+ اگه حالت client رو با ‎--bind 
+[0.0.0.0](http://0.0.0.0/)
+‎ اجرا می‌کنید، همین الان آپدیت کنید: پروکسی HTTP بدون رمز باز می‌موند.
+هر دو سرور رو آپدیت کنید. config.toml دست نمی‌خوره:
 curl -fsSL 
-[https://raw.githubusercontent.com/SamNet-dev/paqctl/main/paqctl.sh](https://raw.githubusercontent.com/SamNet-dev/paqctl/main/paqctl.sh)
- | sudo bash -s -- --update-components
-sudo paqctl restart
-sudo paqctl update
-ویندوز: فایل ZIP رو دوباره دانلود کنید، بعد گزینه 8 (paqet) یا 2 (GFK). کلاینت جدید هنوز روی ویندوز واقعی تست نشده، مشکلی دیدید بگید.
+[https://raw.githubusercontent.com/SamNet-dev/hopguard/main/scripts/install.sh](https://raw.githubusercontent.com/SamNet-dev/hopguard/main/scripts/install.sh)
+ | sudo bash -s -- --upgrade
 ***2️⃣***
- dnstm-setup v1.5.0
-تانل‌های SOCKS با dnstm 0.8 به بعد کار نمی‌کردن، درست شد. تانل‌ها، کلیدها و لاگین‌هاتون همون می‌مونن.
-curl -fsSL -o 
-[dnstm-setup.sh](http://dnstm-setup.sh/)
- 
-[https://raw.githubusercontent.com/SamNet-dev/dnstm-setup/master/dnstm-setup.sh](https://raw.githubusercontent.com/SamNet-dev/dnstm-setup/master/dnstm-setup.sh)
-sudo bash 
-[dnstm-setup.sh](http://dnstm-setup.sh/)
- --update
-***3️⃣***
- Torware v1.2
-پل جدید WebTunnel اومد: شبیه یه سایت HTTPS معمولیه و خیلی وقت‌ها جایی که obfs4 بسته‌ست کار می‌کنه. (دامنه، پورت 80 و 443 و سرور x86_64 می‌خواد.)
-این رو بزنید و Update Torware رو انتخاب کنید:
-curl -sL 
-[https://raw.githubusercontent.com/SamNet-dev/torware/main/torware.sh](https://raw.githubusercontent.com/SamNet-dev/torware/main/torware.sh)
- | sudo bash
-***4️⃣***
- SamNet-WG v1.1 (مدیریت WireGuard)
-قبلاً حذف یه کاربر ممکن بود چند تای دیگه رو هم از کانفیگ بندازه! درست شد و آپدیت برشون می‌گردونه. سقف حجم ماهانه و بکاپ روزانه هم اضافه شد.
-اول بکاپ بگیرید. وسط کار پرسید کانتینرها دوباره ساخته بشن، بگید yes
-روی Alpine دیگه کار نمی‌کنه.
-sudo samnet --update
-***5️⃣***
- Fortify v1.0 (امن کردن سرور)
-قسمت‌های حساسش از اول نوشته شده و حالا اگه تغییری بخواد شما رو از SSH بندازه بیرون، خودش برش می‌گردونه.
-bash <(curl -fsSL 
-[https://raw.githubusercontent.com/SamNet-dev/fortify/main/install.sh](https://raw.githubusercontent.com/SamNet-dev/fortify/main/install.sh)
-)
-همه پروژه‌ها، با توضیح کامل هر نسخه:
-[https://github.com/SamNet-dev](https://github.com/SamNet-dev)
+ cfray v1.3 (اسکنر آی‌پی تمیز کلادفلر و تست کانفیگ)
+نسخه‌های جدید Xray کانفیگ‌هایی رو که v1.2 می‌ساخت قبول نمی‌کردن. برای همین کانفیگ سالم رو «مرده» نشون می‌داد و سرور REALITY هم راه نمی‌افتاد. درست شد. آی‌پی‌های تمیزی رو هم که قبلاً جا می‌نداخت، حالا پیدا می‌کنه.
+curl -fLO 
+[https://raw.githubusercontent.com/SamNet-dev/cfray/v1.3/scanner.py](https://raw.githubusercontent.com/SamNet-dev/cfray/v1.3/scanner.py)
+python3 
+[scanner.py](http://scanner.py/)
+***⚠️***
+ اگه با v1.2 سرور ساختید:
+***🔸***
+ با گواهی Let's Encrypt: با v1.3 دوباره راهش بندازید، وگرنه بعد از ۹۰ روز از کار می‌افته. کاربرها لینک جدید لازم دارن.
+***🔸***
+ اگه به Trojan کاربر اضافه کردید: ممکنه یه کاربر با رمز خالی ساخته باشه و هر کسی بتونه وصل بشه.
+توضیح کامل:
+[https://github.com/SamNet-dev/cfray/releases/tag/v1.3](https://github.com/SamNet-dev/cfray/releases/tag/v1.3)
+[https://github.com/SamNet-dev/hopguard/releases/tag/v1.1.0](https://github.com/SamNet-dev/hopguard/releases/tag/v1.1.0)
 ***🆔***
  
 [@SamnetInternet](https://t.me/SamnetInternet)
