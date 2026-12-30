@@ -465,9 +465,7 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: 185.184.128.1:22, server: 185.184.128.1, port: 22, type: ss, cipher: chacha20-ietf-poly1305, password: YxcLKKJQXxQYojaF, udp: true, tfo: false}
   - {name: 149.7.16.241:19999, server: 149.7.16.241, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
-  - {name: 38.109.228.149:19999, server: 38.109.228.149, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
   - {name: 94.183.234.245:443, server: 94.183.234.245, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d, servername: www.bing.com, host: www.bing.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc, short-id: 7f1e29593aa94ad1}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
   - {name: 178.83.209.97:52014, server: 178.83.209.97, port: 52014, type: vless, tls: true, packet-encoding: xudp, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, servername: cloudflare.com, host: cloudflare.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: d4b7e8c1a9f2b3e5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
@@ -486,9 +484,7 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - 185.184.128.1:22
       - 149.7.16.241:19999
-      - 38.109.228.149:19999
       - 94.183.234.245:443
       - 178.83.209.97:52014
   - name: خودکار (بهترین پینگ) 🤖
@@ -497,9 +493,7 @@ proxy-groups:
     interval: 600
     tolerance: 50
     proxies:
-      - 185.184.128.1:22
       - 149.7.16.241:19999
-      - 38.109.228.149:19999
       - 94.183.234.245:443
       - 178.83.209.97:52014
   - name: پشتیبان (در صورت قطعی) 🧯
@@ -508,9 +502,7 @@ proxy-groups:
     interval: 600
     tolerance: 50
     proxies:
-      - 185.184.128.1:22
       - 149.7.16.241:19999
-      - 38.109.228.149:19999
       - 94.183.234.245:443
       - 178.83.209.97:52014
   - name: اتصال پایدار 🔗
@@ -528,9 +520,7 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 185.184.128.1:22
       - 149.7.16.241:19999
-      - 38.109.228.149:19999
       - 94.183.234.245:443
       - 178.83.209.97:52014
   - name: توزیع بار (گردشی) 🔁
@@ -539,9 +529,7 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 185.184.128.1:22
       - 149.7.16.241:19999
-      - 38.109.228.149:19999
       - 94.183.234.245:443
       - 178.83.209.97:52014
   - name: توزیع بار (موقت) ⏳
@@ -550,9 +538,7 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - 185.184.128.1:22
       - 149.7.16.241:19999
-      - 38.109.228.149:19999
       - 94.183.234.245:443
       - 178.83.209.97:52014
   - name: دانلود منیجر 📥
