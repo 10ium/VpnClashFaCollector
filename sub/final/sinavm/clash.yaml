@@ -465,12 +465,7 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: "@SiNAVM کانال تلگرامی—", server: sinavm6.soft10.ir, port: 31154, type: hysteria2, ports: 31154, password: SiNAVM-SiNAVM-SiNAVM-SiNAVM, obfs: salamander, obfs-password: SiNAVM, sni: sinavm6.soft10.ir, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@SiNAVM کانال تلگرامی— 2", server: sinavm6.soft10.ir, port: 37968, type: hysteria2, ports: 37968, password: SiNAVM-SiNAVM-SiNAVM-SiNAVM, obfs: salamander, obfs-password: SiNAVM, sni: sinavm6.soft10.ir, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@SiNAVM کانال تلگرامی— 3", server: sinavm6.soft10.ir, port: 43365, type: vless, tls: true, packet-encoding: xudp, uuid: 4dabfe50-f825-46ed-9bdd-04d72cd5e1dc, servername: www.samsung.com, host: www.samsung.com, path: /, reality-opts: {public-key: 0YdrqK6-s8A4DdDReHOfOPImQCB9PGeDNtP8F_yplxU, short-id: 0474037b37}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@SiNAVM کانال تلگرامی— 4", server: sinavm6.soft10.ir, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 4dabfe50-f825-46ed-9bdd-04d72cd5e1dc, servername: sinavm6.soft10.ir, alpn: [h2%2Chttp%2F1.1%2Ch3], network: ws, ws-opts: {path: /SiNAVM-SiNAVM, headers: {Host: sinavm6.soft10.ir}}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@SiNAVM کانال تلگرامی— 5", server: sinavm6.soft10.ir, port: 8080, type: vless, tls: true, packet-encoding: xudp, uuid: 4dabfe50-f825-46ed-9bdd-04d72cd5e1dc, servername: www.samsung.com, host: www.samsung.com, path: /, reality-opts: {public-key: 0YdrqK6-s8A4DdDReHOfOPImQCB9PGeDNtP8F_yplxU, short-id: 90061ad5}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@SiNAVM کانال تلگرامی— 6", server: sinavm6.soft10.ir, port: 8443, type: vless, tls: true, packet-encoding: xudp, uuid: 4dabfe50-f825-46ed-9bdd-04d72cd5e1dc, servername: sinavm6.soft10.ir, alpn: [h2%2Chttp%2F1.1%2Ch3], network: ws, ws-opts: {path: /SiNAVM-SiNAVM, headers: {Host: sinavm6.soft10.ir}}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@SiNAVM کانال تلگرام", server: sinavm6.soft10.ir, port: 8080, type: vless, tls: true, packet-encoding: xudp, uuid: eed79a9a-2f09-4f93-ae15-2d01dc172723, servername: www.sony.com.ec, host: www.sony.com.ec, path: /, reality-opts: {public-key: 2WoK-yA-O5rsz6Veq4qKuhxvQsLYLj4EcwDqRB0i3Co, short-id: a0acc1a603fa6d}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -487,36 +482,21 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - "@SiNAVM کانال تلگرامی—"
-      - "@SiNAVM کانال تلگرامی— 2"
-      - "@SiNAVM کانال تلگرامی— 3"
-      - "@SiNAVM کانال تلگرامی— 4"
-      - "@SiNAVM کانال تلگرامی— 5"
-      - "@SiNAVM کانال تلگرامی— 6"
+      - "@SiNAVM کانال تلگرام"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - "@SiNAVM کانال تلگرامی—"
-      - "@SiNAVM کانال تلگرامی— 2"
-      - "@SiNAVM کانال تلگرامی— 3"
-      - "@SiNAVM کانال تلگرامی— 4"
-      - "@SiNAVM کانال تلگرامی— 5"
-      - "@SiNAVM کانال تلگرامی— 6"
+      - "@SiNAVM کانال تلگرام"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - "@SiNAVM کانال تلگرامی—"
-      - "@SiNAVM کانال تلگرامی— 2"
-      - "@SiNAVM کانال تلگرامی— 3"
-      - "@SiNAVM کانال تلگرامی— 4"
-      - "@SiNAVM کانال تلگرامی— 5"
-      - "@SiNAVM کانال تلگرامی— 6"
+      - "@SiNAVM کانال تلگرام"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -532,36 +512,21 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - "@SiNAVM کانال تلگرامی—"
-      - "@SiNAVM کانال تلگرامی— 2"
-      - "@SiNAVM کانال تلگرامی— 3"
-      - "@SiNAVM کانال تلگرامی— 4"
-      - "@SiNAVM کانال تلگرامی— 5"
-      - "@SiNAVM کانال تلگرامی— 6"
+      - "@SiNAVM کانال تلگرام"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - "@SiNAVM کانال تلگرامی—"
-      - "@SiNAVM کانال تلگرامی— 2"
-      - "@SiNAVM کانال تلگرامی— 3"
-      - "@SiNAVM کانال تلگرامی— 4"
-      - "@SiNAVM کانال تلگرامی— 5"
-      - "@SiNAVM کانال تلگرامی— 6"
+      - "@SiNAVM کانال تلگرام"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - "@SiNAVM کانال تلگرامی—"
-      - "@SiNAVM کانال تلگرامی— 2"
-      - "@SiNAVM کانال تلگرامی— 3"
-      - "@SiNAVM کانال تلگرامی— 4"
-      - "@SiNAVM کانال تلگرامی— 5"
-      - "@SiNAVM کانال تلگرامی— 6"
+      - "@SiNAVM کانال تلگرام"
   - name: دانلود منیجر 📥
     type: select
     proxies:
