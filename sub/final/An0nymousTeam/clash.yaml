@@ -465,9 +465,9 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: S1, server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 52775daa-4cb9-4249-aaae-5be264f155c7, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: S3`, server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 62bfd73d-803d-4c13-bc7c-fd7cf7211870, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: S2, server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: b28b833f-9a2a-48f4-a4c3-4406d54e51d2, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: S3`, server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 49f63a89-d301-4759-be88-c00f46b0df8b, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: S1, server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: a545fe58-81ce-4d3c-963b-50bb76b29551, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: S2, server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: aaa103d9-2957-4428-aaac-47fa2917c3d5, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -484,8 +484,8 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - S1
       - S3`
+      - S1
       - S2
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
@@ -493,8 +493,8 @@ proxy-groups:
     interval: 600
     tolerance: 50
     proxies:
-      - S1
       - S3`
+      - S1
       - S2
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
@@ -502,8 +502,8 @@ proxy-groups:
     interval: 600
     tolerance: 50
     proxies:
-      - S1
       - S3`
+      - S1
       - S2
   - name: اتصال پایدار 🔗
     type: url-test
@@ -520,8 +520,8 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - S1
       - S3`
+      - S1
       - S2
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
@@ -529,8 +529,8 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - S1
       - S3`
+      - S1
       - S2
   - name: توزیع بار (موقت) ⏳
     type: load-balance
@@ -538,8 +538,8 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - S1
       - S3`
+      - S1
       - S2
   - name: دانلود منیجر 📥
     type: select
