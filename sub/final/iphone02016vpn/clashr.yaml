@@ -5,53 +5,102 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: 2n7v7xtkk4`, server: 78.18.15.101, port: 4030, type: vless, tls: true, packet-encoding: xudp, uuid: 94d7cfe1-791e-4985-9631-29c50a9e5850, host: tgju.org, path: /@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs---@TurboConfigs--@TurboConfigs---@TurboConfigs---@TurboConfigs---, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: "@TheVPNMethod", server: Free.TheVPNMethod.com, port: 8087, type: vless, tls: true, packet-encoding: xudp, uuid: 9aba0477-e6bf-4eac-80aa-34600bda63fb, servername: play.google.com, host: play.google.com, path: /, flow: xtls-rprx-vision, reality-opts: {public-key: 7YBnzMzfJqc6fC8sN6Zz_6GphTDpJGv3GufKhyHwYFE, short-id: 1eb4b6ba}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 18@OpenSSTPVpn, server: 169.197.141.214, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: 14@OpenSSTPVpn, server: 172.111.36.156, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: 17@OpenSSTPVpn, server: 216.106.178.251, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=, udp: true, tfo: false}
+  - {name: 13@OpenSSTPVpn, server: 169.197.140.171, port: 443, type: trojan, password: 0ab6c98dae3b48e8b9c4a776b6c9c19a, sni: cdn.discoverfreshgraduatejobsstartyourprofessionaljourney.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 20@OpenSSTPVpn, server: 104.160.44.203, port: 443, type: trojan, password: 600421cf-11d7-429f-a65b-c30397f1bc03, sni: la14.freeguard.org, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 21@OpenSSTPVpn, server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 26436967-1070-4f88-a86c-c437eb5bc26e, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 16@OpenSSTPVpn, server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 3507cd28-1716-407d-96af-16c11367ed9f, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 19@OpenSSTPVpn, server: xray2-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 3b9e1eaf-0b42-41e2-be4f-b60b7f58e0b7, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 15@OpenSSTPVpn, server: xray1-direct-mci1-fs-ce.freesocks.work, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: b0b106c3-d541-4479-adba-ceff5f9523f9, servername: dl.google.com, host: dl.google.com, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -79,8 +128,15 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - 2n7v7xtkk4`
-      - "@TheVPNMethod"
+      - 18@OpenSSTPVpn
+      - 14@OpenSSTPVpn
+      - 17@OpenSSTPVpn
+      - 13@OpenSSTPVpn
+      - 20@OpenSSTPVpn
+      - 21@OpenSSTPVpn
+      - 16@OpenSSTPVpn
+      - 19@OpenSSTPVpn
+      - 15@OpenSSTPVpn
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连

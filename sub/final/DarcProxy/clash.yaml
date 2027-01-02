@@ -465,7 +465,13 @@ rule-providers:
     interval: 86400
     path: ./ruleset/mihSpotify.yaml
 proxies:
-  - {name: ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`, server: 45.141.148.46, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: a30903dc-1bf0-4be5-8b1b-603a3a56211c, servername: tr1b.galioncc.com, host: tr1b.galioncc.com, path: /, reality-opts: {public-key: drl7nndYdfzZY1aQ0eUAWmNV0nsHig2uDnu9siy9biQ, short-id: 868419504747f6de}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦), server: 82.38.31.180, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: 52oj7TfWwYIH7IhsS5TR8b, udp: true, tfo: false}
+  - {name: (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2, server: 82.38.31.202, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: k1dBOmOB4oqi7Ump37a1bQ, udp: true, tfo: false}
+  - {name: (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`, server: 82.38.31.205, port: 8080, type: ss, cipher: chacha20-ietf-poly1305, password: k1dBOmOB4oqi7Ump37a1bQ, udp: true, tfo: false}
+  - {name: "`", server: pa2.configfast.ir, port: 7003, type: trojan, password: qKKF43TYRQf27mPhbMhBZon7hkNS2uxS, sni: podcasts.apple.com, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: 🇩🇪, server: ps2.configfast.ir, port: 7002, type: vless, tls: true, packet-encoding: xudp, uuid: 48c3c656-eda4-4a54-a2cb-cfc6c4ee679d, servername: podcasts.apple.com, host: podcasts.apple.com, path: /, reality-opts: {public-key: rhqJS0i7K96uwoYayXAjHbVnzPrkeI4Tu7PsK0_nOGM, short-id: 7070e2e520c8683a}, client-fingerprint: random, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@DarcProxy | کانال تلگرامی`", server: fr1.preghost.ir, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 95968648-71ee-4412-80f7-16de483b42f2, servername: fr.darkvpn.info, alpn: [h2%2Chttp%2F1.1], host: fr.darkvpn.info, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: "@DarcProxy | کا�…", server: fr1.preghost.ir, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: 95968648-71ee-4412-80f7-16de483b42f2, servername: fr.darkvpn.info, alpn: [h2%2Chttp%2F1.1], host: fr.darkvpn.info, path: /, flow: xtls-rprx-vision, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: نوع انتخاب پروکسی 🔀
     type: select
@@ -482,21 +488,36 @@ proxy-groups:
   - name: دستی 🤏🏻
     type: select
     proxies:
-      - ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`
+      - "`"
+      - 🇩🇪
+      - "@DarcProxy | کانال تلگرامی`"
   - name: خودکار (بهترین پینگ) 🤖
     type: url-test
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     tolerance: 50
     proxies:
-      - ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`
+      - "`"
+      - 🇩🇪
+      - "@DarcProxy | کانال تلگرامی`"
   - name: پشتیبان (در صورت قطعی) 🧯
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
     proxies:
-      - ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`
+      - "`"
+      - 🇩🇪
+      - "@DarcProxy | کانال تلگرامی`"
   - name: اتصال پایدار 🔗
     type: url-test
     url: https://cp.cloudflare.com/generate_204
@@ -512,21 +533,36 @@ proxy-groups:
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`
+      - "`"
+      - 🇩🇪
+      - "@DarcProxy | کانال تلگرامی`"
   - name: توزیع بار (گردشی) 🔁
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`
+      - "`"
+      - 🇩🇪
+      - "@DarcProxy | کانال تلگرامی`"
   - name: توزیع بار (موقت) ⏳
     type: load-balance
     strategy: consistent-hashing
     url: https://api.v2fly.org/checkConnection.svgz
     interval: 600
     proxies:
-      - ⇶@𝐃𝐚𝐫𝐜𝐏𝐫𝐨𝐱𝐲 🇹🇷`
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦) 2
+      - (@𝐷𝑎𝑟𝑐𝑃𝑟𝑜𝑥𝑦)`
+      - "`"
+      - 🇩🇪
+      - "@DarcProxy | کانال تلگرامی`"
   - name: دانلود منیجر 📥
     type: select
     proxies:

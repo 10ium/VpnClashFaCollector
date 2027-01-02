@@ -5,74 +5,46 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: TEL;Father_vpn, server: 104.16.72.70, port: 443, type: trojan, password: mitivpn, sni: gamingdll.ir, skip-cert-verify: false, network: ws, ws-opts: {path: /index.php/ed=mitivpn, headers: {Host: gamingdll.ir}}, udp: true, tfo: false}
-  - {name: TEL;Father_vpn 2, server: 27.50.48.49, port: 443, type: trojan, password: mitivpn, sni: gamingdll.ir, skip-cert-verify: false, network: ws, ws-opts: {path: /index.html/ed=mitivpn, headers: {Host: gamingdll.ir}}, udp: true, tfo: false}
-  - {name: TEL;Father_vpn 3, server: sca14.myfymain.com, port: 8880, type: vless, tls: true, packet-encoding: xudp, uuid: 8dc7722c-2767-4eea-a28b-2f8daacc07e3, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: /}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: TEL;Father_vpn 4, server: sca37.myfymain.com, port: 8880, type: vless, tls: true, packet-encoding: xudp, uuid: 8dc7722c-2767-4eea-a28b-2f8daacc07e3, network: grpc, grpc-opts: {grpc-mode: gun, grpc-service-name: /}, skip-cert-verify: false, udp: true, tfo: false}
-  - {name: TEL;Father_vpn`, server: 199.232.78.159, port: 443, type: vless, tls: true, packet-encoding: xudp, uuid: b813cbc9-dc15-4348-9765-b99dc76d4422, servername: default.ssl.fastly.net, network: ws, ws-opts: {path: /, headers: {Host: default.ssl.fastly.net}}, skip-cert-verify: false, udp: true, tfo: false}
+  - {name: TEL;FATHER_VPN`, server: 37.202.225.40, port: 39461, type: vless, tls: true, packet-encoding: xudp, uuid: b9058eb3-6d33-4e7e-ba6b-fe7759684186, network: ws, ws-opts: {path: /}, skip-cert-verify: false, udp: true, tfo: false}
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - DIRECT
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     proxies:
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
   - name: 🌍 国外媒体
     type: select
     proxies:
       - 🚀 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
   - name: 📲 电报信息
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - 🎯 全球直连
       - 🚀 节点选择
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🚀 节点选择
       - 🎯 全球直连
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -100,11 +72,7 @@ proxy-groups:
       - 🚀 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - TEL;Father_vpn
-      - TEL;Father_vpn 2
-      - TEL;Father_vpn 3
-      - TEL;Father_vpn 4
-      - TEL;Father_vpn`
+      - TEL;FATHER_VPN`
 rules:
   - DOMAIN-SUFFIX,acl4.ssr,🎯 全球直连
   - DOMAIN-SUFFIX,ip6-localhost,🎯 全球直连
